@@ -33,7 +33,10 @@
                 </p>
             </div>
             <div class="about-image">
-                <img src="{{ url_for('static', filename='images/mandir-front.jpg') }}" alt="Temple View">
+               <img {{ image_attrs('mandir-front.jpg',
+        preferred=1024,
+        sizes='(max-width: 768px) 92vw, 600px') }}
+     alt="Temple View">
             </div>
         </div>
     </div>
@@ -103,7 +106,7 @@
         <div class="leadership-grid">
             <div class="leader-card">
                 <div class="leader-image">
-                    <img src="{{ url_for('static', filename='images/Pandit-ji.jpg') }}" alt="Head Priest">
+                    <img {{ image_attrs('Pandit-ji.jpg') }} alt="Head Priest">
                 </div>
                 <div class="leader-info">
                     <h3>Pandit Ji</h3>
@@ -116,7 +119,7 @@
             </div>
             <div class="leader-card">
                 <div class="leader-image">
-                    <img src="{{ url_for('static', filename='images/Trustee.png') }}" alt="Temple Trustee">
+                    <img {{ image_attrs('Trustee.png') }} alt="Temple Trustee">
                 </div>
                 <div class="leader-info">
                     <h3>Shri Trustee Ji</h3>
@@ -173,7 +176,7 @@
 <style>
 .page-hero {
     height: 60vh;
-   background: linear-gradient(rgba(44, 24, 16, 0.4), rgba(139, 69, 19, 0.6)), url("/static/images/hero.jpg") center /
+   background: linear-gradient(rgba(44, 24, 16, 0.4), rgba(139, 69, 19, 0.6)), var(--temple-hero-image) center /
     cover no-repeat;
     display: flex;
     align-items: center;

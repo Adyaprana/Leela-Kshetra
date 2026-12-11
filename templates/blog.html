@@ -28,7 +28,7 @@
         <div class="blog-posts-grid">
             <article class="blog-post-card featured">
                 <div class="blog-post-image">
-                    <img src="{{ url_for('static', filename='images/Rath-Yatra-blog.jpg') }}" alt="Rath Yatra">
+                    <img {{ image_attrs('Rath-Yatra-blog.jpg') }} alt="Rath Yatra">
                     <div class="blog-post-category">Featured</div>
                 </div>
                 <div class="blog-post-content">
@@ -56,7 +56,7 @@
 
             <article class="blog-post-card">
                 <div class="blog-post-image">
-                    <img src="{{ url_for('static', filename='images/Morning-Meditation.jpeg') }}" alt="Morning Meditation">
+                    <img {{ image_attrs('Morning-Meditation.jpeg') }} alt="Morning Meditation">
                     <div class="blog-post-category">Spiritual Practice</div>
                 </div>
                 <div class="blog-post-content">
@@ -83,7 +83,7 @@
 
             <article class="blog-post-card">
                 <div class="blog-post-image">
-                    <img src="{{ url_for('static', filename='images/Bhagavad-Gita.png') }}" alt="Bhagavad Gita">
+                    <img {{ image_attrs('Bhagavad-Gita.png') }} alt="Bhagavad Gita">
                     <div class="blog-post-category">Sacred Texts</div>
                 </div>
                 <div class="blog-post-content">
@@ -109,7 +109,7 @@
 
             <article class="blog-post-card">
                 <div class="blog-post-image">
-                    <img src="{{ url_for('static', filename='images/Prasadam.jfif') }}" alt="Prasadam">
+                    <img {{ image_attrs('Prasadam.jfif') }} alt="Prasadam">
                     <div class="blog-post-category">Temple Life</div>
                 </div>
                 <div class="blog-post-content">
@@ -135,7 +135,7 @@
 
             <article class="blog-post-card">
                 <div class="blog-post-image">
-                    <img src="{{ url_for('static', filename='images/Culture-through-Dance.jfif') }}" alt="Cultural Programs">
+                    <img {{ image_attrs('Culture-through-Dance.jfif') }} alt="Cultural Programs">
                     <div class="blog-post-category">Culture</div>
                 </div>
                 <div class="blog-post-content">
@@ -161,7 +161,7 @@
 
             <article class="blog-post-card">
                 <div class="blog-post-image">
-                    <img src="{{ url_for('static', filename='images/Trustee.png') }}" alt="Temple Construction">
+                    <img {{ image_attrs('Trustee.png') }} alt="Temple Construction">
                     <div class="blog-post-category">Temple Updates</div>
                 </div>
                 <div class="blog-post-content">
@@ -273,7 +273,7 @@
                 </form>
             </div>
             <div class="newsletter-image">
-                <img src="{{ url_for('static', filename='images/Z2.png') }}" alt="Temple Newsletter">
+                <img {{ image_attrs('Z2.png') }} alt="Temple Newsletter">
             </div>
         </div>
     </div>
@@ -284,7 +284,7 @@
 <style>
 .page-hero {
     height: 60vh;
-   background: linear-gradient(rgba(44, 24, 16, 0.4), rgba(139, 69, 19, 0.6)), url("/static/images/hero.jpg") center /
+   background: linear-gradient(rgba(44, 24, 16, 0.4), rgba(139, 69, 19, 0.6)), var(--temple-hero-image) center /
     cover no-repeat;
     display: flex;
     align-items: center;

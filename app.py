@@ -1,9 +1,89 @@
 from flask import Flask, render_template, request, flash, redirect, url_for
-import os
 from datetime import datetime
+from pathlib import Path
+from markupsafe import Markup
+import json
+import os
 
 app = Flask(__name__)
 app.secret_key = os.environ.get('SECRET_KEY', 'your-secret-key-here')
+
+
+# ==================================================
+# RESPONSIVE IMAGE SYSTEM
+# ==================================================
+
+STATIC_ROOT = Path(app.static_folder)
+
+MANIFEST_PATH = (
+    STATIC_ROOT / 'images' / 'optimized' / 'manifest.json'
+)
+
+with MANIFEST_PATH.open(encoding='utf-8') as file:
+    IMAGE_MANIFEST = json.load(file)['images']
+
+
+@app.template_global()
+def image_attrs(
+    filename,
+    preferred=768,
+    sizes='(max-width: 600px) 92vw, '
+          '(max-width: 1000px) 45vw, 400px',
+    full=False
+):
+    entry = IMAGE_MANIFEST[filename]
+
+    variants = sorted(
+        entry['variants'],
+        key=lambda variant: variant['width']
+    )
+
+    selected = next(
+        (
+            variant for variant in variants
+            if variant['width'] >= preferred
+        ),
+        variants[-1]
+    )
+
+    src = url_for(
+        'static',
+        filename=selected['file']
+    )
+
+    srcset = ', '.join(
+        f"{url_for('static', filename=v['file'])} "
+        f"{v['width']}w"
+        for v in variants
+    )
+
+    attributes = Markup(
+        'src="{}" '
+        'srcset="{}" '
+        'sizes="{}" '
+        'width="{}" '
+        'height="{}" '
+        'loading="lazy" '
+        'decoding="async"'
+    ).format(
+        src,
+        srcset,
+        sizes,
+        selected['width'],
+        selected['height']
+    )
+
+    if full:
+        attributes += Markup(
+            ' data-full="{}"'
+        ).format(
+            url_for(
+                'static',
+                filename=variants[-1]['file']
+            )
+        )
+
+    return attributes
 
 # Sample data for dynamic content
 quotes = [
@@ -53,13 +133,13 @@ blog_posts = [
     {
         "title": "The Significance of Rath Yatra",
         "content": "Rath Yatra, also known as the Festival of Chariots, is one of the most famous Hindu festivals.",
-        "image": "Z15.jpg"
+        "image": "Rath-Yatra-blog.jpg"
     },
     {
         "title": "The Benefits of Morning Meditation",
         "content": "Morning meditation within a temple premise brings unparalleled serenity to one's mind.",
-        "image": "Z2.jpg"
-    }
+        "image": "Morning-Meditation.jpeg"
+    },
 ]
 
 @app.route('/')
@@ -138,9 +218,22 @@ def contact():
 
 @app.route('/gallery')
 def gallery():
-    image_folder = os.path.join(app.static_folder, 'images')
-    images = [f for f in os.listdir(image_folder) if f.lower().endswith(('.jpg', '.jpeg', '.png'))]
-    return render_template('gallery.html', images=images)
+
+    images = sorted(
+        (
+            filename
+            for filename, entry in IMAGE_MANIFEST.items()
+            if filename == entry['canonical']
+            and Path(filename).suffix.lower()
+            in {'.jpg', '.jpeg', '.png'}
+        ),
+        key=str.casefold
+    )
+
+    return render_template(
+        'gallery.html',
+        images=images
+    )
 
 
 

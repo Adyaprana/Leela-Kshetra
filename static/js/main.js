@@ -150,7 +150,10 @@ document.addEventListener('DOMContentLoaded', function() {
   if (galleryImages.length > 0) {
     galleryImages.forEach((img) => {
       img.addEventListener("click", function () {
-        openImageModal(this.src, this.alt)
+        openImageModal(
+    this.dataset.full || this.currentSrc || this.src,
+    this.alt
+)
       })
     })
   }

@@ -148,7 +148,7 @@ h6 {
 /* Hero Section - Made Smaller */
 .hero {
   height: 70vh;
-  background: linear-gradient(rgba(44, 24, 16, 0.4), rgba(139, 69, 19, 0.6)), url("/static/images/hero.jpg") center /
+  background: linear-gradient(rgba(44, 24, 16, 0.4), rgba(139, 69, 19, 0.6)), var(--temple-hero-image) center /
     cover no-repeat;
   display: flex;
   align-items: center;
@@ -1268,4 +1268,35 @@ section {
   .footer-bottom-content p {
     font-size: 0.85rem; /* Even smaller text on very small screens */
   }
+}
+
+
+/* ==================================================
+   RESPONSIVE HERO IMAGE SYSTEM
+   ================================================== */
+
+:root {
+    --temple-hero-image:
+        url("/static/images/optimized/hero-1440.webp");
+}
+
+@media (max-width: 1000px) {
+    :root {
+        --temple-hero-image:
+            url("/static/images/optimized/hero-1024.webp");
+    }
+}
+
+@media (max-width: 600px) {
+    :root {
+        --temple-hero-image:
+            url("/static/images/optimized/hero-768.webp");
+    }
+}
+
+@media (min-width: 1600px) {
+    :root {
+        --temple-hero-image:
+            url("/static/images/optimized/hero-1920.webp");
+    }
 }

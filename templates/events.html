@@ -73,7 +73,10 @@
             {% for event in past_events %}
             <div class="past-event-card">
                 <div class="past-event-image">
-                    <img src="{{ url_for('static', filename='images/Z' + (loop.index + 0)|string + '.png') }}" alt="{{ event.name }}">
+                    {% if event.name == 'Rath Yatra' %}
+    <img {{ image_attrs('Rath-Yatra-2024.jpg') }}
+         alt="Rath Yatra celebration">
+{% endif %}
                     <div class="past-event-overlay">
                         <div class="past-event-date">{{ event.date }}</div>
                     </div>
@@ -235,7 +238,7 @@
 <style>
 .page-hero {
     height: 60vh;
-   background: linear-gradient(rgba(44, 24, 16, 0.4), rgba(139, 69, 19, 0.6)), url("/static/images/hero.jpg") center /
+   background: linear-gradient(rgba(44, 24, 16, 0.4), rgba(139, 69, 19, 0.6)), var(--temple-hero-image) center /
     cover no-repeat;
     display: flex;
     align-items: center;

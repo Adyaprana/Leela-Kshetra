@@ -1,0 +1,2949 @@
+{
+  "policy": "webp-v1",
+  "images": {
+    "all-mandir.jpg": {
+      "source_sha256": "66028049223f019e0a687f114e291cae70f111ccb6aa826e4f7ebcd56286ac55",
+      "canonical": "all-mandir.jpg",
+      "variants": [
+        {
+          "file": "images/optimized/all-mandir-320.webp",
+          "width": 320,
+          "height": 320,
+          "bytes": 11604,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/all-mandir-480.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 23072,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/all-mandir-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 53698,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/all-mandir-1024.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 87964,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/all-mandir-1440.webp",
+          "width": 1440,
+          "height": 1440,
+          "bytes": 148986,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/all-mandir-1920.webp",
+          "width": 1920,
+          "height": 1920,
+          "bytes": 222940,
+          "quality": 84,
+          "over_budget": false
+        }
+      ]
+    },
+    "Bhagavad-Gita.png": {
+      "source_sha256": "5e22f9f222ae22d15b6c64addccc7d6b4fc735da7192733298be536e24441f85",
+      "canonical": "Bhagavad-Gita.png",
+      "variants": [
+        {
+          "file": "images/optimized/Bhagavad-Gita-320.webp",
+          "width": 320,
+          "height": 168,
+          "bytes": 9190,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Bhagavad-Gita-480.webp",
+          "width": 480,
+          "height": 251,
+          "bytes": 17062,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Bhagavad-Gita-768.webp",
+          "width": 768,
+          "height": 402,
+          "bytes": 35092,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Bhagavad-Gita-1024.webp",
+          "width": 1024,
+          "height": 536,
+          "bytes": 56530,
+          "quality": 84,
+          "over_budget": false
+        }
+      ]
+    },
+    "chandan-yatra-2024-2.jpg": {
+      "source_sha256": "770cfd0352eb4f0f66c39f5fff12d8691cbebe38a5d7234e7d0da15cc6f3651f",
+      "canonical": "chandan-yatra-2024-2.jpg",
+      "variants": [
+        {
+          "file": "images/optimized/chandan-yatra-2024-2-320.webp",
+          "width": 320,
+          "height": 240,
+          "bytes": 6864,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/chandan-yatra-2024-2-480.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 13640,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/chandan-yatra-2024-2-768.webp",
+          "width": 768,
+          "height": 576,
+          "bytes": 29904,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/chandan-yatra-2024-2-1024.webp",
+          "width": 1024,
+          "height": 768,
+          "bytes": 47216,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/chandan-yatra-2024-2-1440.webp",
+          "width": 1440,
+          "height": 1080,
+          "bytes": 75632,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/chandan-yatra-2024-2-1920.webp",
+          "width": 1920,
+          "height": 1440,
+          "bytes": 104572,
+          "quality": 84,
+          "over_budget": false
+        }
+      ]
+    },
+    "chandan-yatra-2024-3.jpg": {
+      "source_sha256": "9eecdea63d712d102c28774bfcf47f4dee716962ab4dc42306dd9d4ab39fd4a5",
+      "canonical": "chandan-yatra-2024-3.jpg",
+      "variants": [
+        {
+          "file": "images/optimized/chandan-yatra-2024-3-320.webp",
+          "width": 320,
+          "height": 320,
+          "bytes": 21388,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/chandan-yatra-2024-3-480.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 42644,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/chandan-yatra-2024-3-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 96168,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/chandan-yatra-2024-3-1024.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 152572,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/chandan-yatra-2024-3-1440.webp",
+          "width": 1440,
+          "height": 1440,
+          "bytes": 250566,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/chandan-yatra-2024-3-1920.webp",
+          "width": 1920,
+          "height": 1920,
+          "bytes": 366216,
+          "quality": 84,
+          "over_budget": false
+        }
+      ]
+    },
+    "chandan-yatra-2024-4.jpg": {
+      "source_sha256": "e6dc1b209e1b33d3c625d0364c37cc0caece9a19b0a4b6d5743a02e53beb1e19",
+      "canonical": "chandan-yatra-2024-4.jpg",
+      "variants": [
+        {
+          "file": "images/optimized/chandan-yatra-2024-4-320.webp",
+          "width": 320,
+          "height": 320,
+          "bytes": 8686,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/chandan-yatra-2024-4-480.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 16444,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/chandan-yatra-2024-4-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 34978,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/chandan-yatra-2024-4-1024.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 56382,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/chandan-yatra-2024-4-1440.webp",
+          "width": 1440,
+          "height": 1440,
+          "bytes": 100274,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/chandan-yatra-2024-4-1920.webp",
+          "width": 1920,
+          "height": 1920,
+          "bytes": 155602,
+          "quality": 84,
+          "over_budget": false
+        }
+      ]
+    },
+    "chandan-yatra-2024.jpg": {
+      "source_sha256": "02345f2c302ae645d6cf72bf05858dbead26860aa19fe737695c3c1025772119",
+      "canonical": "chandan-yatra-2024.jpg",
+      "variants": [
+        {
+          "file": "images/optimized/chandan-yatra-2024-320.webp",
+          "width": 320,
+          "height": 320,
+          "bytes": 13980,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/chandan-yatra-2024-480.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 27476,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/chandan-yatra-2024-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 58236,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/chandan-yatra-2024-1024.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 94394,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/chandan-yatra-2024-1440.webp",
+          "width": 1440,
+          "height": 1440,
+          "bytes": 160676,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/chandan-yatra-2024-1920.webp",
+          "width": 1920,
+          "height": 1920,
+          "bytes": 245974,
+          "quality": 84,
+          "over_budget": false
+        }
+      ]
+    },
+    "chandan-yatra-2025-1.jpg": {
+      "source_sha256": "ca6424f932b5b572cf0378355fab73828c9fd79555ee04dfd7d37f5cf84cf8f5",
+      "canonical": "chandan-yatra-2025-1.jpg",
+      "variants": [
+        {
+          "file": "images/optimized/chandan-yatra-2025-1-320.webp",
+          "width": 320,
+          "height": 320,
+          "bytes": 6722,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/chandan-yatra-2025-1-480.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 13674,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/chandan-yatra-2025-1-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 30810,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/chandan-yatra-2025-1-1024.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 49746,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/chandan-yatra-2025-1-1440.webp",
+          "width": 1440,
+          "height": 1440,
+          "bytes": 84286,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/chandan-yatra-2025-1-1920.webp",
+          "width": 1920,
+          "height": 1920,
+          "bytes": 124680,
+          "quality": 84,
+          "over_budget": false
+        }
+      ]
+    },
+    "chandan-yatra-2025-2.jpg": {
+      "source_sha256": "f5c6e451cabdd9115d4fd98f27f1ff949871e2218360e2735c5471c294191470",
+      "canonical": "chandan-yatra-2025-2.jpg",
+      "variants": [
+        {
+          "file": "images/optimized/chandan-yatra-2025-2-320.webp",
+          "width": 320,
+          "height": 320,
+          "bytes": 24294,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/chandan-yatra-2025-2-480.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 46892,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/chandan-yatra-2025-2-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 92214,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/chandan-yatra-2025-2-1024.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 129614,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/chandan-yatra-2025-2-1080.webp",
+          "width": 1080,
+          "height": 1080,
+          "bytes": 140038,
+          "quality": 84,
+          "over_budget": false
+        }
+      ]
+    },
+    "chandan-yatra-2025-3.jpg": {
+      "source_sha256": "f66a9d0d1ef15e89e91b7257d8e7467260b6720a81e8a99c7a498385385c78af",
+      "canonical": "chandan-yatra-2025-3.jpg",
+      "variants": [
+        {
+          "file": "images/optimized/chandan-yatra-2025-3-320.webp",
+          "width": 320,
+          "height": 320,
+          "bytes": 10458,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/chandan-yatra-2025-3-480.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 19990,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/chandan-yatra-2025-3-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 40482,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/chandan-yatra-2025-3-861.webp",
+          "width": 861,
+          "height": 861,
+          "bytes": 49286,
+          "quality": 84,
+          "over_budget": false
+        }
+      ]
+    },
+    "chandan-yatra-2025.jpg": {
+      "source_sha256": "df46027e48732c16a6a7ab6ed5b23af9c998c4a8fa6c999758c11b845d930f75",
+      "canonical": "chandan-yatra-2025.jpg",
+      "variants": [
+        {
+          "file": "images/optimized/chandan-yatra-2025-320.webp",
+          "width": 320,
+          "height": 320,
+          "bytes": 14116,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/chandan-yatra-2025-480.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 26988,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/chandan-yatra-2025-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 56686,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/chandan-yatra-2025-835.webp",
+          "width": 835,
+          "height": 835,
+          "bytes": 66054,
+          "quality": 84,
+          "over_budget": false
+        }
+      ]
+    },
+    "Community-2.jpg": {
+      "source_sha256": "b24fabad92a4909a902475446f073380c12b67f0c9967520a9858f774937f865",
+      "canonical": "Community-2.jpg",
+      "variants": [
+        {
+          "file": "images/optimized/Community-2-320.webp",
+          "width": 320,
+          "height": 320,
+          "bytes": 18104,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Community-2-480.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 36994,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Community-2-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 84770,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Community-2-1024.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 134284,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Community-2-1440.webp",
+          "width": 1440,
+          "height": 1440,
+          "bytes": 234028,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Community-2-1920.webp",
+          "width": 1920,
+          "height": 1920,
+          "bytes": 358316,
+          "quality": 84,
+          "over_budget": false
+        }
+      ]
+    },
+    "Community.jpg": {
+      "source_sha256": "bf652b43949a1246a80dd974c55a97e41c8b9cd489223e595219451347bd5081",
+      "canonical": "Community.jpg",
+      "variants": [
+        {
+          "file": "images/optimized/Community-320.webp",
+          "width": 320,
+          "height": 320,
+          "bytes": 17934,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Community-480.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 35278,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Community-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 79184,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Community-1024.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 126550,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Community-1440.webp",
+          "width": 1440,
+          "height": 1440,
+          "bytes": 218036,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Community-1920.webp",
+          "width": 1920,
+          "height": 1920,
+          "bytes": 330956,
+          "quality": 84,
+          "over_budget": false
+        }
+      ]
+    },
+    "Culture-through-Dance.jfif": {
+      "source_sha256": "94d92ffff506e2c7f743bb1509ab95c797dd724d3bfac2219a6190b016a9bd56",
+      "canonical": "Culture-through-Dance.jfif",
+      "variants": [
+        {
+          "file": "images/optimized/Culture-through-Dance-320.webp",
+          "width": 320,
+          "height": 240,
+          "bytes": 14290,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Culture-through-Dance-480.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 26932,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Culture-through-Dance-768.webp",
+          "width": 768,
+          "height": 576,
+          "bytes": 55046,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Culture-through-Dance-800.webp",
+          "width": 800,
+          "height": 600,
+          "bytes": 59534,
+          "quality": 84,
+          "over_budget": false
+        }
+      ]
+    },
+    "deities-2.jpg": {
+      "source_sha256": "89ad3e5e2f553969efda434abcf06225f4aa3eef85bf366791e4d8d51ccbd5a9",
+      "canonical": "deities-2.jpg",
+      "variants": [
+        {
+          "file": "images/optimized/deities-2-320.webp",
+          "width": 320,
+          "height": 320,
+          "bytes": 23996,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/deities-2-480.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 48224,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/deities-2-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 111534,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/deities-2-1024.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 183284,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/deities-2-1440.webp",
+          "width": 1440,
+          "height": 1440,
+          "bytes": 321956,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/deities-2-1920.webp",
+          "width": 1920,
+          "height": 1920,
+          "bytes": 448172,
+          "quality": 80,
+          "over_budget": false
+        }
+      ]
+    },
+    "deities.jpg": {
+      "source_sha256": "bb2d7e8f6e95508ea8c6126a880d322fe6ae1dc15c1e5703c1c01aee76e49a13",
+      "canonical": "deities.jpg",
+      "variants": [
+        {
+          "file": "images/optimized/deities-320.webp",
+          "width": 320,
+          "height": 320,
+          "bytes": 18260,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/deities-480.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 35504,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/deities-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 76566,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/deities-1024.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 117472,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/deities-1440.webp",
+          "width": 1440,
+          "height": 1440,
+          "bytes": 194916,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/deities-1920.webp",
+          "width": 1920,
+          "height": 1920,
+          "bytes": 293858,
+          "quality": 84,
+          "over_budget": false
+        }
+      ]
+    },
+    "Ganesha-ji.jpg": {
+      "source_sha256": "cfb48aecf4ca260dd1d9ede3b8f898375706e242fd6eee51d36a59e914ec31ec",
+      "canonical": "Ganesha-ji.jpg",
+      "variants": [
+        {
+          "file": "images/optimized/Ganesha-ji-320.webp",
+          "width": 320,
+          "height": 320,
+          "bytes": 15810,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Ganesha-ji-480.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 30680,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Ganesha-ji-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 63788,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Ganesha-ji-1024.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 96188,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Ganesha-ji-1440.webp",
+          "width": 1440,
+          "height": 1440,
+          "bytes": 152004,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Ganesha-ji-1920.webp",
+          "width": 1920,
+          "height": 1920,
+          "bytes": 212880,
+          "quality": 84,
+          "over_budget": false
+        }
+      ]
+    },
+    "Garden-mandir-2.jpg": {
+      "source_sha256": "4aaa243e0a7ac9d26773e5964f39674f54751ddc44a5fa1695ebbaa2b51913e1",
+      "canonical": "Garden-mandir-2.jpg",
+      "variants": [
+        {
+          "file": "images/optimized/Garden-mandir-2-320.webp",
+          "width": 320,
+          "height": 320,
+          "bytes": 34078,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Garden-mandir-2-480.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 67164,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Garden-mandir-2-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 138156,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Garden-mandir-2-1024.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 206448,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Garden-mandir-2-1440.webp",
+          "width": 1440,
+          "height": 1440,
+          "bytes": 328746,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Garden-mandir-2-1920.webp",
+          "width": 1920,
+          "height": 1920,
+          "bytes": 465284,
+          "quality": 84,
+          "over_budget": false
+        }
+      ]
+    },
+    "Garden-mandir.jpg": {
+      "source_sha256": "76b7d84c8b4fe6a5a7d7f784d90fbd01da3d29f00d12a039224d3b312f553138",
+      "canonical": "Garden-mandir.jpg",
+      "variants": [
+        {
+          "file": "images/optimized/Garden-mandir-320.webp",
+          "width": 320,
+          "height": 320,
+          "bytes": 20534,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Garden-mandir-480.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 36210,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Garden-mandir-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 67990,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Garden-mandir-1024.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 98542,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Garden-mandir-1440.webp",
+          "width": 1440,
+          "height": 1440,
+          "bytes": 144002,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Garden-mandir-1920.webp",
+          "width": 1920,
+          "height": 1920,
+          "bytes": 195730,
+          "quality": 84,
+          "over_budget": false
+        }
+      ]
+    },
+    "Garuda.jpg": {
+      "source_sha256": "3cdea046fe70c6f9776859c1a82e998782822c312de10aad87a33613ce7ef918",
+      "canonical": "Garuda.jpg",
+      "variants": [
+        {
+          "file": "images/optimized/Garuda-320.webp",
+          "width": 320,
+          "height": 418,
+          "bytes": 18258,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Garuda-480.webp",
+          "width": 480,
+          "height": 626,
+          "bytes": 30648,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Garuda-561.webp",
+          "width": 561,
+          "height": 732,
+          "bytes": 36798,
+          "quality": 84,
+          "over_budget": false
+        }
+      ]
+    },
+    "Hanuman-ji.jpg": {
+      "source_sha256": "ef485b513f6a0caad4ba187c819bb9a98df3f2cda21b00662aacc0c43a927787",
+      "canonical": "Hanuman-ji.jpg",
+      "variants": [
+        {
+          "file": "images/optimized/Hanuman-ji-320.webp",
+          "width": 320,
+          "height": 320,
+          "bytes": 10690,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Hanuman-ji-480.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 21208,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Hanuman-ji-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 47440,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Hanuman-ji-1024.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 76390,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Hanuman-ji-1440.webp",
+          "width": 1440,
+          "height": 1440,
+          "bytes": 127518,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Hanuman-ji-1920.webp",
+          "width": 1920,
+          "height": 1920,
+          "bytes": 189200,
+          "quality": 84,
+          "over_budget": false
+        }
+      ]
+    },
+    "hero.jpg": {
+      "source_sha256": "4c8e4321c231a52a1f7c06e9f76fdeced5a329b2fa826eb052abd793d43a076a",
+      "canonical": "hero.jpg",
+      "variants": [
+        {
+          "file": "images/optimized/hero-320.webp",
+          "width": 320,
+          "height": 168,
+          "bytes": 11864,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/hero-480.webp",
+          "width": 480,
+          "height": 252,
+          "bytes": 24084,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/hero-768.webp",
+          "width": 768,
+          "height": 404,
+          "bytes": 56770,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/hero-1024.webp",
+          "width": 1024,
+          "height": 538,
+          "bytes": 93016,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/hero-1440.webp",
+          "width": 1440,
+          "height": 757,
+          "bytes": 158046,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/hero-1920.webp",
+          "width": 1920,
+          "height": 1009,
+          "bytes": 238118,
+          "quality": 84,
+          "over_budget": false
+        }
+      ]
+    },
+    "Lord-Ganesha.jpg": {
+      "source_sha256": "4ae87953d5eb2b647daed44597f0b7d3e4e9ab89bdb2439307b56535e51c762d",
+      "canonical": "Lord-Ganesha.jpg",
+      "variants": [
+        {
+          "file": "images/optimized/Lord-Ganesha-320.webp",
+          "width": 320,
+          "height": 352,
+          "bytes": 20746,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Lord-Ganesha-480.webp",
+          "width": 480,
+          "height": 528,
+          "bytes": 37836,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Lord-Ganesha-768.webp",
+          "width": 768,
+          "height": 845,
+          "bytes": 68706,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Lord-Ganesha-1024.webp",
+          "width": 1024,
+          "height": 1127,
+          "bytes": 97438,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Lord-Ganesha-1440.webp",
+          "width": 1440,
+          "height": 1585,
+          "bytes": 143256,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Lord-Ganesha-1629.webp",
+          "width": 1629,
+          "height": 1793,
+          "bytes": 164322,
+          "quality": 84,
+          "over_budget": false
+        }
+      ]
+    },
+    "Lord-Hanuman.jpg": {
+      "source_sha256": "74235ab6da3df15ac4deee765a6871c06e26c9519fe585ca885ea02db872a9b1",
+      "canonical": "Lord-Hanuman.jpg",
+      "variants": [
+        {
+          "file": "images/optimized/Lord-Hanuman-320.webp",
+          "width": 320,
+          "height": 369,
+          "bytes": 21198,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Lord-Hanuman-480.webp",
+          "width": 480,
+          "height": 554,
+          "bytes": 40952,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Lord-Hanuman-768.webp",
+          "width": 768,
+          "height": 886,
+          "bytes": 80042,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Lord-Hanuman-1024.webp",
+          "width": 1024,
+          "height": 1181,
+          "bytes": 116862,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Lord-Hanuman-1440.webp",
+          "width": 1440,
+          "height": 1661,
+          "bytes": 173498,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Lord-Hanuman-1555.webp",
+          "width": 1555,
+          "height": 1794,
+          "bytes": 187080,
+          "quality": 84,
+          "over_budget": false
+        }
+      ]
+    },
+    "Lord-Jagannath.jpg": {
+      "source_sha256": "e7190dd77aac6a8fbb9a4299cef517ca5a13248073c69e3bd4d16c81072480ca",
+      "canonical": "Lord-Jagannath.jpg",
+      "variants": [
+        {
+          "file": "images/optimized/Lord-Jagannath-320.webp",
+          "width": 320,
+          "height": 240,
+          "bytes": 21774,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Lord-Jagannath-480.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 42850,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Lord-Jagannath-768.webp",
+          "width": 768,
+          "height": 576,
+          "bytes": 98262,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Lord-Jagannath-1024.webp",
+          "width": 1024,
+          "height": 768,
+          "bytes": 159000,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Lord-Jagannath-1440.webp",
+          "width": 1440,
+          "height": 1080,
+          "bytes": 277124,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Lord-Jagannath-1920.webp",
+          "width": 1920,
+          "height": 1440,
+          "bytes": 414510,
+          "quality": 84,
+          "over_budget": false
+        }
+      ]
+    },
+    "Lord-Jagannath1.jpg": {
+      "source_sha256": "c02dae67f4aaf10d44302c12b69b113265f096f52ac21234960f8ca16ab02897",
+      "canonical": "Lord-Jagannath1.jpg",
+      "variants": [
+        {
+          "file": "images/optimized/Lord-Jagannath1-320.webp",
+          "width": 320,
+          "height": 320,
+          "bytes": 26470,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Lord-Jagannath1-480.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 50078,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Lord-Jagannath1-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 104198,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Lord-Jagannath1-1024.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 154016,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Lord-Jagannath1-1440.webp",
+          "width": 1440,
+          "height": 1440,
+          "bytes": 227780,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Lord-Jagannath1-1920.webp",
+          "width": 1920,
+          "height": 1920,
+          "bytes": 318182,
+          "quality": 84,
+          "over_budget": false
+        }
+      ]
+    },
+    "Lord-Jagannath2.jpg": {
+      "source_sha256": "4a3b5885ead1385caad0469575f7346960280384a401bbe15506f6fa9cd39cf4",
+      "canonical": "Lord-Jagannath2.jpg",
+      "variants": [
+        {
+          "file": "images/optimized/Lord-Jagannath2-320.webp",
+          "width": 320,
+          "height": 320,
+          "bytes": 24072,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Lord-Jagannath2-480.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 48982,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Lord-Jagannath2-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 106086,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Lord-Jagannath2-1024.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 160788,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Lord-Jagannath2-1440.webp",
+          "width": 1440,
+          "height": 1440,
+          "bytes": 247702,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Lord-Jagannath2-1920.webp",
+          "width": 1920,
+          "height": 1920,
+          "bytes": 354824,
+          "quality": 84,
+          "over_budget": false
+        }
+      ]
+    },
+    "Lord-Jagannath4.jpg": {
+      "source_sha256": "4b10634933ff708261fef959dd50683e5d9d172d79fb8f92c6ccaa03d99f1fe8",
+      "canonical": "Lord-Jagannath4.jpg",
+      "variants": [
+        {
+          "file": "images/optimized/Lord-Jagannath4-320.webp",
+          "width": 320,
+          "height": 320,
+          "bytes": 26258,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Lord-Jagannath4-480.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 52572,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Lord-Jagannath4-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 114754,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Lord-Jagannath4-1024.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 175152,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Lord-Jagannath4-1440.webp",
+          "width": 1440,
+          "height": 1440,
+          "bytes": 276208,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Lord-Jagannath4-1920.webp",
+          "width": 1920,
+          "height": 1920,
+          "bytes": 384126,
+          "quality": 84,
+          "over_budget": false
+        }
+      ]
+    },
+    "Lord-Kartikeya.jpg": {
+      "source_sha256": "9f4701b651e406195b58fd90c4dcee5154ae5f3d613cebba7b8ef5bea6bf0ad2",
+      "canonical": "Lord-Kartikeya.jpg",
+      "variants": [
+        {
+          "file": "images/optimized/Lord-Kartikeya-320.webp",
+          "width": 320,
+          "height": 296,
+          "bytes": 21368,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Lord-Kartikeya-480.webp",
+          "width": 480,
+          "height": 444,
+          "bytes": 42154,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Lord-Kartikeya-768.webp",
+          "width": 768,
+          "height": 711,
+          "bytes": 92734,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Lord-Kartikeya-1024.webp",
+          "width": 1024,
+          "height": 947,
+          "bytes": 139150,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Lord-Kartikeya-1440.webp",
+          "width": 1440,
+          "height": 1332,
+          "bytes": 215288,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Lord-Kartikeya-1920.webp",
+          "width": 1920,
+          "height": 1776,
+          "bytes": 298788,
+          "quality": 84,
+          "over_budget": false
+        }
+      ]
+    },
+    "Lord-Shiva.jpg": {
+      "source_sha256": "b79e6fdceecdadeef22e4b1a313703cc95b33705eca6f013f487f27a97068f75",
+      "canonical": "Lord-Shiva.jpg",
+      "variants": [
+        {
+          "file": "images/optimized/Lord-Shiva-320.webp",
+          "width": 320,
+          "height": 430,
+          "bytes": 35494,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Lord-Shiva-480.webp",
+          "width": 480,
+          "height": 646,
+          "bytes": 74608,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Lord-Shiva-768.webp",
+          "width": 768,
+          "height": 1033,
+          "bytes": 163948,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Lord-Shiva-1024.webp",
+          "width": 1024,
+          "height": 1377,
+          "bytes": 252732,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Lord-Shiva-1440.webp",
+          "width": 1440,
+          "height": 1937,
+          "bytes": 328816,
+          "quality": 80,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Lord-Shiva-1920.webp",
+          "width": 1920,
+          "height": 2582,
+          "bytes": 438314,
+          "quality": 80,
+          "over_budget": false
+        }
+      ]
+    },
+    "Lord-Vishnu.jpg": {
+      "source_sha256": "1165a53c4c43c6a3cfec27be70680d320bc7f79f250c0e00968555b91ee72358",
+      "canonical": "Lord-Vishnu.jpg",
+      "variants": [
+        {
+          "file": "images/optimized/Lord-Vishnu-320.webp",
+          "width": 320,
+          "height": 283,
+          "bytes": 18400,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Lord-Vishnu-480.webp",
+          "width": 480,
+          "height": 424,
+          "bytes": 35586,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Lord-Vishnu-768.webp",
+          "width": 768,
+          "height": 679,
+          "bytes": 72320,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Lord-Vishnu-1024.webp",
+          "width": 1024,
+          "height": 905,
+          "bytes": 108580,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Lord-Vishnu-1440.webp",
+          "width": 1440,
+          "height": 1272,
+          "bytes": 169880,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Lord-Vishnu-1920.webp",
+          "width": 1920,
+          "height": 1696,
+          "bytes": 237474,
+          "quality": 84,
+          "over_budget": false
+        }
+      ]
+    },
+    "Maa-Durga.jpg": {
+      "source_sha256": "bb1f3e40ff296cac6b3dba59f37e719f709e4656b64a2431c012497b20f52bd8",
+      "canonical": "Maa-Durga.jpg",
+      "variants": [
+        {
+          "file": "images/optimized/Maa-Durga-320.webp",
+          "width": 320,
+          "height": 322,
+          "bytes": 34088,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Maa-Durga-480.webp",
+          "width": 480,
+          "height": 484,
+          "bytes": 68226,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Maa-Durga-653.webp",
+          "width": 653,
+          "height": 658,
+          "bytes": 120628,
+          "quality": 84,
+          "over_budget": false
+        }
+      ]
+    },
+    "Maa-Lakshmi.jpg": {
+      "source_sha256": "0cca9d913c93f79582e0fe968f1894aaf570116b813edf2aca1f619ec4f29d78",
+      "canonical": "Maa-Lakshmi.jpg",
+      "variants": [
+        {
+          "file": "images/optimized/Maa-Lakshmi-320.webp",
+          "width": 320,
+          "height": 394,
+          "bytes": 34198,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Maa-Lakshmi-480.webp",
+          "width": 480,
+          "height": 591,
+          "bytes": 68160,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Maa-Lakshmi-768.webp",
+          "width": 768,
+          "height": 945,
+          "bytes": 156910,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Maa-Lakshmi-1024.webp",
+          "width": 1024,
+          "height": 1260,
+          "bytes": 251988,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Maa-Lakshmi-1440.webp",
+          "width": 1440,
+          "height": 1772,
+          "bytes": 307184,
+          "quality": 76,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Maa-Lakshmi-1920.webp",
+          "width": 1920,
+          "height": 2363,
+          "bytes": 446694,
+          "quality": 76,
+          "over_budget": false
+        }
+      ]
+    },
+    "Maa-Saraswati.jpg": {
+      "source_sha256": "a27ccd55e7c861ca3b8eda698626be36df466417975cf38f63afe19d515099fa",
+      "canonical": "Maa-Saraswati.jpg",
+      "variants": [
+        {
+          "file": "images/optimized/Maa-Saraswati-320.webp",
+          "width": 320,
+          "height": 517,
+          "bytes": 32796,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Maa-Saraswati-389.webp",
+          "width": 389,
+          "height": 628,
+          "bytes": 40976,
+          "quality": 84,
+          "over_budget": false
+        }
+      ]
+    },
+    "mandir-collage.jpg": {
+      "source_sha256": "4076968758bcf57a626f5a6735820a34cc68c0bea45156ad7e9b4b487aa0ffdc",
+      "canonical": "mandir-collage.jpg",
+      "variants": [
+        {
+          "file": "images/optimized/mandir-collage-320.webp",
+          "width": 320,
+          "height": 320,
+          "bytes": 17924,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/mandir-collage-480.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 36256,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/mandir-collage-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 83210,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/mandir-collage-1024.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 140470,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/mandir-collage-1440.webp",
+          "width": 1440,
+          "height": 1440,
+          "bytes": 260148,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/mandir-collage-1920.webp",
+          "width": 1920,
+          "height": 1920,
+          "bytes": 435680,
+          "quality": 84,
+          "over_budget": false
+        }
+      ]
+    },
+    "mandir-entrance.jpg": {
+      "source_sha256": "0588ceb13d7d02a4ce911249408f58991790bc0dd59fdce5fd9a30e97c182c9c",
+      "canonical": "mandir-entrance.jpg",
+      "variants": [
+        {
+          "file": "images/optimized/mandir-entrance-320.webp",
+          "width": 320,
+          "height": 144,
+          "bytes": 15956,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/mandir-entrance-480.webp",
+          "width": 480,
+          "height": 216,
+          "bytes": 34000,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/mandir-entrance-768.webp",
+          "width": 768,
+          "height": 345,
+          "bytes": 83030,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/mandir-entrance-1024.webp",
+          "width": 1024,
+          "height": 461,
+          "bytes": 143290,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/mandir-entrance-1440.webp",
+          "width": 1440,
+          "height": 648,
+          "bytes": 278096,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/mandir-entrance-1920.webp",
+          "width": 1920,
+          "height": 864,
+          "bytes": 479398,
+          "quality": 84,
+          "over_budget": false
+        }
+      ]
+    },
+    "mandir-front.jpg": {
+      "source_sha256": "137c1b4be237e7ea1e7e95e074ed75afd6791df0e4febf870225a03c50377707",
+      "canonical": "mandir-front.jpg",
+      "variants": [
+        {
+          "file": "images/optimized/mandir-front-320.webp",
+          "width": 320,
+          "height": 144,
+          "bytes": 10658,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/mandir-front-480.webp",
+          "width": 480,
+          "height": 216,
+          "bytes": 22274,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/mandir-front-768.webp",
+          "width": 768,
+          "height": 345,
+          "bytes": 52590,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/mandir-front-1024.webp",
+          "width": 1024,
+          "height": 461,
+          "bytes": 88130,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/mandir-front-1440.webp",
+          "width": 1440,
+          "height": 648,
+          "bytes": 163180,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/mandir-front-1920.webp",
+          "width": 1920,
+          "height": 864,
+          "bytes": 271586,
+          "quality": 84,
+          "over_budget": false
+        }
+      ]
+    },
+    "mandir-full.jpg": {
+      "source_sha256": "4a6ec0a5492e21d6811643b899359a6951c8e64bea7b945a61cf54fcd95f9fc7",
+      "canonical": "mandir-full.jpg",
+      "variants": [
+        {
+          "file": "images/optimized/mandir-full-320.webp",
+          "width": 320,
+          "height": 320,
+          "bytes": 12666,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/mandir-full-480.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 25224,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/mandir-full-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 59618,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/mandir-full-1024.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 99016,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/mandir-full-1280.webp",
+          "width": 1280,
+          "height": 1280,
+          "bytes": 143786,
+          "quality": 84,
+          "over_budget": false
+        }
+      ]
+    },
+    "mandir-night-2.jpg": {
+      "source_sha256": "e853d6dcb9dfcf53dc54590ab7d7355264c30581b455c7468dc4ac3eb950d72c",
+      "canonical": "mandir-night-2.jpg",
+      "variants": [
+        {
+          "file": "images/optimized/mandir-night-2-320.webp",
+          "width": 320,
+          "height": 320,
+          "bytes": 13012,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/mandir-night-2-480.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 25442,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/mandir-night-2-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 57566,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/mandir-night-2-1024.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 93052,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/mandir-night-2-1440.webp",
+          "width": 1440,
+          "height": 1440,
+          "bytes": 159786,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/mandir-night-2-1920.webp",
+          "width": 1920,
+          "height": 1920,
+          "bytes": 242204,
+          "quality": 84,
+          "over_budget": false
+        }
+      ]
+    },
+    "mandir-night-3.jpg": {
+      "source_sha256": "0475f49de0422b61474dc0a4ac6d767fe2855d3999cf40951cd868c62ff96571",
+      "canonical": "mandir-night-3.jpg",
+      "variants": [
+        {
+          "file": "images/optimized/mandir-night-3-320.webp",
+          "width": 320,
+          "height": 320,
+          "bytes": 19256,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/mandir-night-3-480.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 38366,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/mandir-night-3-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 84398,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/mandir-night-3-1024.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 135900,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/mandir-night-3-1440.webp",
+          "width": 1440,
+          "height": 1440,
+          "bytes": 231714,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/mandir-night-3-1920.webp",
+          "width": 1920,
+          "height": 1920,
+          "bytes": 352220,
+          "quality": 84,
+          "over_budget": false
+        }
+      ]
+    },
+    "mandir-night.jpg": {
+      "source_sha256": "2ce856a659fdad7606745be0229c9c1d65e0469ef5011026ac4d9a42b20e6a26",
+      "canonical": "mandir-night.jpg",
+      "variants": [
+        {
+          "file": "images/optimized/mandir-night-320.webp",
+          "width": 320,
+          "height": 320,
+          "bytes": 4738,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/mandir-night-480.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 8234,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/mandir-night-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 16984,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/mandir-night-1024.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 26140,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/mandir-night-1440.webp",
+          "width": 1440,
+          "height": 1440,
+          "bytes": 43154,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/mandir-night-1920.webp",
+          "width": 1920,
+          "height": 1920,
+          "bytes": 65784,
+          "quality": 84,
+          "over_budget": false
+        }
+      ]
+    },
+    "mandir-pratishtha-2024-2.jpg": {
+      "source_sha256": "14982d4557d34cb2f0c1a6ea7389144ae48b0faf865feb275a7f3b9734d85803",
+      "canonical": "mandir-pratishtha-2024-2.jpg",
+      "variants": [
+        {
+          "file": "images/optimized/mandir-pratishtha-2024-2-320.webp",
+          "width": 320,
+          "height": 320,
+          "bytes": 26386,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/mandir-pratishtha-2024-2-480.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 53126,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/mandir-pratishtha-2024-2-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 125532,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/mandir-pratishtha-2024-2-1024.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 208264,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/mandir-pratishtha-2024-2-1440.webp",
+          "width": 1440,
+          "height": 1440,
+          "bytes": 351896,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/mandir-pratishtha-2024-2-1920.webp",
+          "width": 1920,
+          "height": 1920,
+          "bytes": 438074,
+          "quality": 80,
+          "over_budget": false
+        }
+      ]
+    },
+    "mandir-pratishtha-2024-3.jpg": {
+      "source_sha256": "7bb54191289bebf0630b366677cfaeff4e3658c3182cd1deb72087409970ead6",
+      "canonical": "mandir-pratishtha-2024-3.jpg",
+      "variants": [
+        {
+          "file": "images/optimized/mandir-pratishtha-2024-3-320.webp",
+          "width": 320,
+          "height": 320,
+          "bytes": 21102,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/mandir-pratishtha-2024-3-480.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 43510,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/mandir-pratishtha-2024-3-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 103882,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/mandir-pratishtha-2024-3-1024.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 168958,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/mandir-pratishtha-2024-3-1440.webp",
+          "width": 1440,
+          "height": 1440,
+          "bytes": 286444,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/mandir-pratishtha-2024-3-1920.webp",
+          "width": 1920,
+          "height": 1920,
+          "bytes": 408860,
+          "quality": 84,
+          "over_budget": false
+        }
+      ]
+    },
+    "mandir-pratishtha-2024-4.jpg": {
+      "source_sha256": "b24fabad92a4909a902475446f073380c12b67f0c9967520a9858f774937f865",
+      "canonical": "Community-2.jpg",
+      "variants": [
+        {
+          "file": "images/optimized/Community-2-320.webp",
+          "width": 320,
+          "height": 320,
+          "bytes": 18104,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Community-2-480.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 36994,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Community-2-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 84770,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Community-2-1024.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 134284,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Community-2-1440.webp",
+          "width": 1440,
+          "height": 1440,
+          "bytes": 234028,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Community-2-1920.webp",
+          "width": 1920,
+          "height": 1920,
+          "bytes": 358316,
+          "quality": 84,
+          "over_budget": false
+        }
+      ]
+    },
+    "mandir-pratishtha-2024.jpg": {
+      "source_sha256": "74f29b77d8e8f8d3cdfc236b7dd45880963b4f498f90ee1878456e815cab20e0",
+      "canonical": "mandir-pratishtha-2024.jpg",
+      "variants": [
+        {
+          "file": "images/optimized/mandir-pratishtha-2024-320.webp",
+          "width": 320,
+          "height": 320,
+          "bytes": 14008,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/mandir-pratishtha-2024-480.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 27810,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/mandir-pratishtha-2024-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 64218,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/mandir-pratishtha-2024-1024.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 109948,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/mandir-pratishtha-2024-1440.webp",
+          "width": 1440,
+          "height": 1440,
+          "bytes": 192180,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/mandir-pratishtha-2024-1920.webp",
+          "width": 1920,
+          "height": 1920,
+          "bytes": 294310,
+          "quality": 84,
+          "over_budget": false
+        }
+      ]
+    },
+    "mandir-shiv.jpg": {
+      "source_sha256": "859ae8d6586d4bc444b56a945f5e03e4c4943f7a7a7057b55e5163b163ea8cdf",
+      "canonical": "mandir-shiv.jpg",
+      "variants": [
+        {
+          "file": "images/optimized/mandir-shiv-320.webp",
+          "width": 320,
+          "height": 320,
+          "bytes": 9690,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/mandir-shiv-480.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 18848,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/mandir-shiv-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 42792,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/mandir-shiv-1024.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 69872,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/mandir-shiv-1440.webp",
+          "width": 1440,
+          "height": 1440,
+          "bytes": 119930,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/mandir-shiv-1920.webp",
+          "width": 1920,
+          "height": 1920,
+          "bytes": 177656,
+          "quality": 84,
+          "over_budget": false
+        }
+      ]
+    },
+    "Morning-Meditation.jpeg": {
+      "source_sha256": "94ff2a9885281c8194d59797ca0b7bea1ed7f7993b93165415c0ba15736a9345",
+      "canonical": "Morning-Meditation.jpeg",
+      "variants": [
+        {
+          "file": "images/optimized/Morning-Meditation-320.webp",
+          "width": 320,
+          "height": 240,
+          "bytes": 5654,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Morning-Meditation-480.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 9446,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Morning-Meditation-700.webp",
+          "width": 700,
+          "height": 525,
+          "bytes": 15594,
+          "quality": 84,
+          "over_budget": false
+        }
+      ]
+    },
+    "Nandi.jpg": {
+      "source_sha256": "800cbcfa74d79030708db98565d8bff812c92208261d9f0ec1afa02cdcd0b04a",
+      "canonical": "Nandi.jpg",
+      "variants": [
+        {
+          "file": "images/optimized/Nandi-320.webp",
+          "width": 320,
+          "height": 320,
+          "bytes": 11692,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Nandi-480.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 23530,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Nandi-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 54314,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Nandi-1024.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 86530,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Nandi-1440.webp",
+          "width": 1440,
+          "height": 1440,
+          "bytes": 141166,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Nandi-1920.webp",
+          "width": 1920,
+          "height": 1920,
+          "bytes": 208262,
+          "quality": 84,
+          "over_budget": false
+        }
+      ]
+    },
+    "nato-mandir.jpg": {
+      "source_sha256": "23e0888790260f40f860abba514624d5dbb28f7ab9604ab91605c800405dd6b8",
+      "canonical": "nato-mandir.jpg",
+      "variants": [
+        {
+          "file": "images/optimized/nato-mandir-320.webp",
+          "width": 320,
+          "height": 320,
+          "bytes": 13800,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/nato-mandir-480.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 29520,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/nato-mandir-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 70516,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/nato-mandir-1024.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 114548,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/nato-mandir-1440.webp",
+          "width": 1440,
+          "height": 1440,
+          "bytes": 185032,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/nato-mandir-1920.webp",
+          "width": 1920,
+          "height": 1920,
+          "bytes": 257412,
+          "quality": 84,
+          "over_budget": false
+        }
+      ]
+    },
+    "Pandit-ji.jpg": {
+      "source_sha256": "2f113047b85c98949731fb5c1b66c5af8950ce0c92fbfc5f09136a75e7cf1fe9",
+      "canonical": "Pandit-ji.jpg",
+      "variants": [
+        {
+          "file": "images/optimized/Pandit-ji-320.webp",
+          "width": 320,
+          "height": 320,
+          "bytes": 4148,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Pandit-ji-400.webp",
+          "width": 400,
+          "height": 400,
+          "bytes": 5514,
+          "quality": 84,
+          "over_budget": false
+        }
+      ]
+    },
+    "Prasadam.jfif": {
+      "source_sha256": "1178c9948865ae5a9e93f7fe077547d5b2fd9dba783a5bb55863b8c89f039a10",
+      "canonical": "Prasadam.jfif",
+      "variants": [
+        {
+          "file": "images/optimized/Prasadam-259.webp",
+          "width": 259,
+          "height": 194,
+          "bytes": 17386,
+          "quality": 84,
+          "over_budget": false
+        }
+      ]
+    },
+    "Radha-Krishna.jpg": {
+      "source_sha256": "0e8391070bcc489efdd52e2477c0baeec3f2c141d91b07dab5c662399ba61877",
+      "canonical": "Radha-Krishna.jpg",
+      "variants": [
+        {
+          "file": "images/optimized/Radha-Krishna-320.webp",
+          "width": 320,
+          "height": 178,
+          "bytes": 13590,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Radha-Krishna-480.webp",
+          "width": 480,
+          "height": 267,
+          "bytes": 29002,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Radha-Krishna-768.webp",
+          "width": 768,
+          "height": 428,
+          "bytes": 68752,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Radha-Krishna-1024.webp",
+          "width": 1024,
+          "height": 570,
+          "bytes": 111214,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Radha-Krishna-1440.webp",
+          "width": 1440,
+          "height": 802,
+          "bytes": 187874,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Radha-Krishna-1920.webp",
+          "width": 1920,
+          "height": 1069,
+          "bytes": 274160,
+          "quality": 84,
+          "over_budget": false
+        }
+      ]
+    },
+    "Rath-Yatra-2024.jpg": {
+      "source_sha256": "1f342b432e6d3cb611e6973e40e08a6dc27920a267d649d1a9f8e37e483d03d3",
+      "canonical": "Rath-Yatra-2024.jpg",
+      "variants": [
+        {
+          "file": "images/optimized/Rath-Yatra-2024-320.webp",
+          "width": 320,
+          "height": 320,
+          "bytes": 29690,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Rath-Yatra-2024-480.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 57810,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Rath-Yatra-2024-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 128206,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Rath-Yatra-2024-1024.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 194744,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Rath-Yatra-2024-1440.webp",
+          "width": 1440,
+          "height": 1440,
+          "bytes": 310138,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Rath-Yatra-2024-1920.webp",
+          "width": 1920,
+          "height": 1920,
+          "bytes": 426040,
+          "quality": 84,
+          "over_budget": false
+        }
+      ]
+    },
+    "Rath-Yatra-blog.jpg": {
+      "source_sha256": "c8610ba310db27264b0b634a35c6d3b5911d745b441353882ddf2037d05c50e7",
+      "canonical": "Rath-Yatra-blog.jpg",
+      "variants": [
+        {
+          "file": "images/optimized/Rath-Yatra-blog-320.webp",
+          "width": 320,
+          "height": 711,
+          "bytes": 44206,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Rath-Yatra-blog-480.webp",
+          "width": 480,
+          "height": 1067,
+          "bytes": 75486,
+          "quality": 80,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Rath-Yatra-blog-768.webp",
+          "width": 768,
+          "height": 1707,
+          "bytes": 182614,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Rath-Yatra-blog-1024.webp",
+          "width": 1024,
+          "height": 2276,
+          "bytes": 238218,
+          "quality": 80,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Rath-Yatra-blog-1440.webp",
+          "width": 1440,
+          "height": 3200,
+          "bytes": 319510,
+          "quality": 76,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Rath-Yatra-blog-1737.webp",
+          "width": 1737,
+          "height": 3860,
+          "bytes": 509966,
+          "quality": 80,
+          "over_budget": false
+        }
+      ]
+    },
+    "Sacred-Space.jpg": {
+      "source_sha256": "88c98ae25e838d70ea3cd289f96e55fc42250d55b89abaed9ee42dc255c87d6b",
+      "canonical": "Sacred-Space.jpg",
+      "variants": [
+        {
+          "file": "images/optimized/Sacred-Space-320.webp",
+          "width": 320,
+          "height": 223,
+          "bytes": 12502,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Sacred-Space-480.webp",
+          "width": 480,
+          "height": 334,
+          "bytes": 25996,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Sacred-Space-768.webp",
+          "width": 768,
+          "height": 535,
+          "bytes": 57828,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Sacred-Space-1024.webp",
+          "width": 1024,
+          "height": 713,
+          "bytes": 90134,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Sacred-Space-1080.webp",
+          "width": 1080,
+          "height": 752,
+          "bytes": 100484,
+          "quality": 84,
+          "over_budget": false
+        }
+      ]
+    },
+    "shiv-mandir-front.jpg": {
+      "source_sha256": "ab4d08552348d35c154fb48738c1b61fe80252122ab75b0e5f1e22f0913edef5",
+      "canonical": "shiv-mandir-front.jpg",
+      "variants": [
+        {
+          "file": "images/optimized/shiv-mandir-front-320.webp",
+          "width": 320,
+          "height": 320,
+          "bytes": 12500,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/shiv-mandir-front-480.webp",
+          "width": 480,
+          "height": 480,
+          "bytes": 24864,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/shiv-mandir-front-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 56798,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/shiv-mandir-front-1024.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 93222,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/shiv-mandir-front-1440.webp",
+          "width": 1440,
+          "height": 1440,
+          "bytes": 157012,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/shiv-mandir-front-1920.webp",
+          "width": 1920,
+          "height": 1920,
+          "bytes": 227426,
+          "quality": 84,
+          "over_budget": false
+        }
+      ]
+    },
+    "shiv-mandir-top.jpg": {
+      "source_sha256": "efe9217ba824381acb7b2de66aa32242d286aa6c83502356f63165859b6a7286",
+      "canonical": "shiv-mandir-top.jpg",
+      "variants": [
+        {
+          "file": "images/optimized/shiv-mandir-top-320.webp",
+          "width": 320,
+          "height": 144,
+          "bytes": 5992,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/shiv-mandir-top-480.webp",
+          "width": 480,
+          "height": 216,
+          "bytes": 12200,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/shiv-mandir-top-768.webp",
+          "width": 768,
+          "height": 345,
+          "bytes": 27494,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/shiv-mandir-top-1024.webp",
+          "width": 1024,
+          "height": 461,
+          "bytes": 44926,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/shiv-mandir-top-1440.webp",
+          "width": 1440,
+          "height": 648,
+          "bytes": 83030,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/shiv-mandir-top-1920.webp",
+          "width": 1920,
+          "height": 864,
+          "bytes": 132728,
+          "quality": 84,
+          "over_budget": false
+        }
+      ]
+    },
+    "Sriram-Sita.jpg": {
+      "source_sha256": "6e96729c16b148711e4ebc892d96cb70a5737852221a441dea019d1131ef2bc6",
+      "canonical": "Sriram-Sita.jpg",
+      "variants": [
+        {
+          "file": "images/optimized/Sriram-Sita-320.webp",
+          "width": 320,
+          "height": 394,
+          "bytes": 33650,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Sriram-Sita-480.webp",
+          "width": 480,
+          "height": 591,
+          "bytes": 66354,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Sriram-Sita-768.webp",
+          "width": 768,
+          "height": 946,
+          "bytes": 141304,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Sriram-Sita-1024.webp",
+          "width": 1024,
+          "height": 1261,
+          "bytes": 210894,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Sriram-Sita-1440.webp",
+          "width": 1440,
+          "height": 1774,
+          "bytes": 327302,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Sriram-Sita-1920.webp",
+          "width": 1920,
+          "height": 2365,
+          "bytes": 455284,
+          "quality": 84,
+          "over_budget": false
+        }
+      ]
+    },
+    "Trustee.png": {
+      "source_sha256": "d023735b5c94a7385640f182db8196d7ada573d91489da739daa128a6b0f542d",
+      "canonical": "Trustee.png",
+      "variants": [
+        {
+          "file": "images/optimized/Trustee-320.webp",
+          "width": 320,
+          "height": 200,
+          "bytes": 14016,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Trustee-480.webp",
+          "width": 480,
+          "height": 300,
+          "bytes": 24572,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Trustee-768.webp",
+          "width": 768,
+          "height": 481,
+          "bytes": 51352,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Trustee-973.webp",
+          "width": 973,
+          "height": 609,
+          "bytes": 78272,
+          "quality": 84,
+          "over_budget": false
+        }
+      ]
+    },
+    "Z1.png": {
+      "source_sha256": "d023735b5c94a7385640f182db8196d7ada573d91489da739daa128a6b0f542d",
+      "canonical": "Trustee.png",
+      "variants": [
+        {
+          "file": "images/optimized/Trustee-320.webp",
+          "width": 320,
+          "height": 200,
+          "bytes": 14016,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Trustee-480.webp",
+          "width": 480,
+          "height": 300,
+          "bytes": 24572,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Trustee-768.webp",
+          "width": 768,
+          "height": 481,
+          "bytes": 51352,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Trustee-973.webp",
+          "width": 973,
+          "height": 609,
+          "bytes": 78272,
+          "quality": 84,
+          "over_budget": false
+        }
+      ]
+    },
+    "Z2.png": {
+      "source_sha256": "03ff32caf8f0f7d4011e4d29bf7979933698db0fbea8e822ccdbbd34f3ee6b80",
+      "canonical": "Z2.png",
+      "variants": [
+        {
+          "file": "images/optimized/Z2-320.webp",
+          "width": 320,
+          "height": 213,
+          "bytes": 6406,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Z2-480.webp",
+          "width": 480,
+          "height": 320,
+          "bytes": 10746,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Z2-768.webp",
+          "width": 768,
+          "height": 512,
+          "bytes": 20770,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Z2-1024.webp",
+          "width": 1024,
+          "height": 683,
+          "bytes": 31488,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Z2-1440.webp",
+          "width": 1440,
+          "height": 960,
+          "bytes": 52480,
+          "quality": 84,
+          "over_budget": false
+        },
+        {
+          "file": "images/optimized/Z2-1536.webp",
+          "width": 1536,
+          "height": 1024,
+          "bytes": 61780,
+          "quality": 84,
+          "over_budget": false
+        }
+      ]
+    }
+  }
+}

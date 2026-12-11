@@ -52,7 +52,13 @@
                 {% endif %}
 
                 <div class="gallery-item" data-category="{{ category }}">
-                    <img src="{{ url_for('static', filename='images/' + filename) }}" alt="{{ filename | replace('.jpg', '') | replace('-', ' ') }}" loading="lazy">
+                    <img {{ image_attrs(
+        filename,
+        preferred=480,
+        sizes='(max-width: 480px) 92vw, (max-width: 768px) 45vw, 320px',
+        full=True
+     ) }}
+     alt="{{ filename.rsplit('.', 1)[0] | replace('-', ' ') }}">
                     <div class="gallery-overlay">
                         <div class="gallery-info">
                             <h3>{{ filename | replace('.jpg', '') | replace('-', ' ') }}</h3>
@@ -91,7 +97,7 @@
 <style>
 .page-hero {
     height: 60vh;
-   background: linear-gradient(rgba(44, 24, 16, 0.4), rgba(139, 69, 19, 0.6)), url("/static/images/hero.jpg") center /
+   background: linear-gradient(rgba(44, 24, 16, 0.4), rgba(139, 69, 19, 0.6)), var(--temple-hero-image) center /
     cover no-repeat;
     display: flex;
     align-items: center;
@@ -434,7 +440,7 @@ function openLightbox(button) {
         lightbox.className = 'lightbox';
         lightbox.innerHTML = `
             <div class="lightbox-content">
-                <img src="/placeholder.svg" alt="">
+                <img alt="">
                 <div class="lightbox-info">
                     <h3></h3>
                     <p></p>
@@ -462,7 +468,7 @@ function openLightbox(button) {
     const lightboxTitle = lightbox.querySelector('h3');
     const lightboxDesc = lightbox.querySelector('p');
     
-    lightboxImg.src = img.src;
+    lightboxImg.src = img.dataset.full || img.currentSrc || img.src;
     lightboxImg.alt = img.alt;
     lightboxTitle.textContent = info.querySelector('h3').textContent;
     lightboxDesc.textContent = info.querySelector('p').textContent;
@@ -485,7 +491,7 @@ function downloadImage(button) {
     const img = galleryItem.querySelector('img');
     
     const link = document.createElement('a');
-    link.href = img.src;
+    link.href = img.dataset.full || img.currentSrc || img.src;
     link.download = img.alt || 'temple-image';
     link.click();
 }
