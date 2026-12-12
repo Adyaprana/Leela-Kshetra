@@ -10,5 +10,4 @@
         {% if today_summary.observances %}<p>{{ today_summary.observances|join(' · ') }}</p>
         {% elif today_summary.available %}<p>No observances listed for today.</p>{% else %}<p>See the seasonal festival guide.</p>{% endif %}
     </div>
-    {% if request.endpoint == 'home' %}<a class="lk-text-link" href="{{ url_for('events_page') }}#monthly-panjika">Open Panjika <span aria-hidden="true">↗</span></a>{% endif %}
 </aside>

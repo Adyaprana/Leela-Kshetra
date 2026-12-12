@@ -1,6 +1,11 @@
 """Read-only offline Odia Panjika and seasonal fallback; no runtime astronomy engine."""
 from calendar import Calendar, monthrange, month_name
 from datetime import date, datetime, timedelta, timezone
+from contextlib import closing
+from pathlib import Path
+import logging
+import os
+import sqlite3
 
 IST = timezone(timedelta(hours=5, minutes=30))
 # (name, Odia name, category, traditional rule, start month/day, end month/day,
@@ -93,36 +98,16 @@ def _seasonal_context(month='all', year=None, *, today=None):
     year = int(year) if str(year) in tuple(map(str, years)) else today.year
     months = [('all', 'All months')] + [(str(m), month_name[m]) for m in range(1, 13)]
     month = str(month) if str(month) in dict(months) else 'all'
-    annual = sorted((occurrence(item, year) for item in FESTIVALS), key=lambda row: row['start'])
-    if month != 'all':
-        m = int(month)
-        first, last = date(year, m, 1), date(year, m, monthrange(year, m)[1])
-        annual = [row for row in annual if row['start'] <= last and row['end'] >= first]
-    next_rows = []
-    for item in FESTIVALS:
-        row = occurrence(item, today.year)
-        if row['end'] < today:
-            row = occurrence(item, today.year + 1)
-        # Do not rank a festival as upcoming while its broad window includes today.
-        if row['start'] > today or row['fixed']:
-            next_rows.append(row)
-    next_rows.sort(key=lambda row: row['start'])
     grid_month = today.month if month == 'all' and year == today.year else (1 if month == 'all' else int(month))
     grid = month_calendar(year, grid_month, today)
     first = date(year, grid_month, 1)
     last = date(year, grid_month, monthrange(year, grid_month)[1])
     month_observances = [row for row in (occurrence(item, year) for item in FESTIVALS)
                          if row['start'] <= last and row['end'] >= first]
-    return dict(calendar_grid=grid, month_observances=month_observances, festivals=annual, upcoming=next_rows[:4], selected_month=month, selected_year=year,
-                years=years, months=months, today=today, total=len(FESTIVALS))
+    return dict(calendar_grid=grid, month_observances=month_observances,
+                selected_year=year, years=years, months=months, today=today)
 
 # Optional offline data source. No upstream code is imported or executed.
-import os
-import sqlite3
-from pathlib import Path
-from contextlib import closing
-import logging
-
 LOG = logging.getLogger(__name__)
 GRAND = frozenset({
     'Makar Sankranti', 'Vasanta Panchami / Saraswati Puja', 'Maha Shivaratri',
@@ -175,8 +160,10 @@ def festival_context(month='all', year=None, *, today=None):
     context = _seasonal_context(month, year, today=today)
     grid = context['calendar_grid']
     data = _read_month(grid['year'], grid['month'])
+    current = context['today']
+    today_data = data if (grid['year'], grid['month']) == (current.year, current.month) else _read_month(current.year, current.month)
     context.update(source_available=False, daily_data={}, grand_festivals=[], source_month=[],
-                   today_summary=panjika_today(context['today']))
+                   today_summary=_today_summary(current, today_data))
     if data is None:
         return context
     days, rows = data
@@ -201,7 +188,10 @@ def festival_context(month='all', year=None, *, today=None):
 def panjika_today(today=None):
     """Current civil day in IST, independent of the browsed calendar month."""
     today = today or datetime.now(IST).date()
-    result = _read_month(today.year, today.month)
+    return _today_summary(today, _read_month(today.year, today.month))
+
+
+def _today_summary(today, result):
     info = result[0].get(today.isoformat(), {}) if result else {}
     observances = [r for r in result[1] if r['date'] == today.isoformat()] if result else []
     if (today.month, today.day) == (1, 1):

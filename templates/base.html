@@ -51,16 +51,6 @@
         </div>
     </header>
 
-    {% with messages = get_flashed_messages(with_categories=true) %}
-    {% if messages %}
-    <div class="lk-flashes lk-wrap" aria-live="polite">
-        {% for category, message in messages %}
-        <div class="lk-flash"><span>{{ message }}</span><button type="button" aria-label="Dismiss message">×</button></div>
-        {% endfor %}
-    </div>
-    {% endif %}
-    {% endwith %}
-
     <main id="main-content" tabindex="-1" class="lk-main">
         {% block content %}{% endblock %}
     </main>
@@ -127,8 +117,6 @@
                 else if (menu.classList.contains('lk-open')) { setMenu(false); toggle.focus(); }
             });
             matchMedia('(max-width: 1050px)').addEventListener('change', () => setMenu(false));
-            document.querySelectorAll('.lk-flash button').forEach(button => button.addEventListener('click', () => button.parentElement.remove()));
-            document.querySelector('.lk-skip').addEventListener('click', e => e.stopImmediatePropagation());
         })();
     </script>
     {% block extra_js %}{% endblock %}

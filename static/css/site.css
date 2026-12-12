@@ -1,4 +1,4 @@
-/* Leela Kshetra 2.0 — shared shell and migrated pages */
+/* Leela Kshetra 2.0 — shared styles */
 :root {
   --lk-ivory: #fffcf6;
   --lk-white: #fff;
@@ -18,17 +18,16 @@
 
 .lk-modern { margin: 0; background: var(--lk-ivory); color: var(--lk-ink); font: 16px/1.65 var(--lk-body); }
 .lk-modern *, .lk-modern *::before, .lk-modern *::after,
-.lk-header *, .lk-footer *, .lk-flashes * { box-sizing: border-box; }
+.lk-header *, .lk-footer * { box-sizing: border-box; }
 .lk-modern h1, .lk-modern h2, .lk-modern h3,
 .lk-modern p, .lk-modern figure, .lk-modern blockquote { margin: 0; }
 .lk-modern a, .lk-header a, .lk-footer a { color: inherit; text-decoration: none; }
 .lk-modern img { display: block; max-width: 100%; }
-.lk-header, .lk-footer, .lk-flashes { font: 15px/1.6 var(--lk-body); color: var(--lk-ink); }
+.lk-header, .lk-footer { font: 15px/1.6 var(--lk-body); color: var(--lk-ink); }
 .lk-modern :lang(or), .lk-header :lang(or), .lk-footer :lang(or) { font-family: 'Noto Sans Oriya', 'Nirmala UI', Kalinga, sans-serif; }
 .lk-modern :lang(sa) { font-family: 'Noto Sans Devanagari', 'Nirmala UI', Mangal, sans-serif; }
 .lk-wrap { width: min(1200px, calc(100% - 48px)); margin-inline: auto; }
 .lk-main { min-height: 50vh; }
-.lk-legacy-main > .page-hero { margin-top: 0; }
 .lk-modern :focus-visible, .lk-header :focus-visible, .lk-footer :focus-visible, .lk-skip:focus-visible { outline: 3px solid var(--lk-green); outline-offset: 4px; }
 .lk-skip { position: fixed; top: -100px; left: 12px; z-index: 3000; padding: 10px 16px; background: white; color: var(--lk-ink); }
 .lk-skip:focus { top: 12px; }
@@ -59,9 +58,6 @@
 .lk-dropdown[open] .lk-dropdown-panel { animation: lk-enter .18s ease-out; }
 .lk-dropdown-panel .lk-nav-link { white-space: normal; }
 .lk-menu-toggle { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; border: 1px solid var(--lk-line); background: white; color: var(--lk-ink); border-radius: 9px; cursor: pointer; }
-.lk-flashes { padding-block: 12px; }
-.lk-flash { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; margin-bottom: 6px; background: var(--lk-white); border: 1px solid var(--lk-line); border-left: 3px solid var(--lk-green); border-radius: 8px; }
-.lk-flash button { border: 0; background: none; font: 24px/1 var(--lk-body); cursor: pointer; }
 
 /* Homepage typography and actions */
 .lk-kicker { display: inline-flex; align-items: center; gap: 8px; color: var(--lk-accent); font-size: 11px; font-weight: 750; letter-spacing: 1.7px; text-transform: uppercase; }
