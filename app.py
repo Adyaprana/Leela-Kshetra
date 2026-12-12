@@ -144,7 +144,15 @@ blog_posts = [
 
 @app.route('/')
 def home():
-    return render_template('index.html', quotes=quotes[:1], events=events[:2], blog_posts=blog_posts[:2])
+    from festival_calendar import panjika_today
+
+    return render_template(
+        'index.html',
+        quotes=quotes[:1],
+        events=events[:2],
+        blog_posts=blog_posts[:2],
+        today_summary=panjika_today()
+    )
 
 @app.route('/about')
 def about():
@@ -160,24 +168,22 @@ def services():
 
 @app.route('/events')
 def events_page():
-    return render_template('events.html', events=events, past_events=past_events)
+    from festival_calendar import festival_context
+
+    return render_template(
+        'events.html',
+        **festival_context(
+            month=request.args.get('month', 'all'),
+            year=request.args.get('year')
+        )
+    )
 
 @app.route('/visit')
 def visit():
     return render_template('visit.html')
 
-@app.route('/donation', methods=['GET', 'POST'])
+@app.route('/donation')
 def donation():
-    if request.method == 'POST':
-        # Handle donation form submission
-        amount = request.form.get('amount')
-        name = request.form.get('name')
-        email = request.form.get('email')
-        purpose = request.form.get('purpose', 'General Temple Fund')
-        
-        flash(f'Thank you {name} for your generous donation of ₹{amount} for {purpose}!', 'success')
-        return redirect(url_for('donation'))
-    
     return render_template('donation.html')
 
 @app.route('/blog')
@@ -201,19 +207,9 @@ def quotes_page():
 #     ]
 #     return render_template('gallery.html', images=gallery_images)
 
-@app.route('/contact', methods=['GET', 'POST'])
+@app.route('/contact')
 def contact():
-    if request.method == 'POST':
-        name = request.form.get('name')
-        email = request.form.get('email')
-        subject = request.form.get('subject')
-        message = request.form.get('message')
-        
-        # Here you would typically send an email or save to database
-        flash(f'Thank you {name}! Your message regarding "{subject}" has been received. We will respond within 24 hours.', 'success')
-        return redirect(url_for('contact'))
-    
-    return render_template('contact.html')
+    return redirect(url_for('visit', _anchor='temple-contact'), code=301)
 
 
 @app.route('/gallery')

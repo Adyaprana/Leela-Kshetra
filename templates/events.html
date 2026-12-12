@@ -1,572 +1,111 @@
 {% extends "base.html" %}
-
-{% block title %}Temple Events - Jagannath And Radhakrishna Temple{% endblock %}
-
+{% block title %}Odia Panjika & Festivals | Leela Kshetra{% endblock %}
+{% block meta_description %}Explore the monthly Odia Panjika, daily Tithi and sacred festivals at Leela Kshetra, Badamandaruni.{% endblock %}
 {% block content %}
-<!-- Hero Section -->
-<section class="page-hero">
-    <div class="hero-overlay"></div>
-    <div class="container">
-        <div class="page-hero-content">
-            <h1 class="page-title">Sacred Events & Celebrations</h1>
-            <p class="page-subtitle">Join us in celebrating divine festivals and spiritual gatherings</p>
-        </div>
-    </div>
+<section class="lk-wrap lk-panjika-intro">
+    <nav class="lk-breadcrumb" aria-label="Breadcrumb"><a href="{{ url_for('home') }}">Home</a><span>/</span><span>Festivals</span></nav>
+    <span class="lk-kicker"><span aria-hidden="true">✦</span> The rhythm of devotion · ଓଡ଼ିଆ ପଞ୍ଜିକା</span>
+    <h1>Every season. Every <em>blessing.</em></h1>
+    <p class="lk-lead">Your daily guide to Odisha’s sacred calendar and celebrations.</p>
+    {% include '_panjika_today.html' %}
 </section>
-
-<!-- Upcoming Events -->
-<section class="upcoming-events-section">
-    <div class="container">
-        <h2 class="section-title">
-            <i class="fas fa-calendar-alt"></i>
-            Upcoming Sacred Events
-        </h2>
-        
-        {% if events %}
-        <div class="events-list">
-            {% for event in events %}
-            <div class="event-item">
-                <div class="event-date-badge">
-                    <div class="event-day">{{ event.date.split('/')[0] }}</div>
-                    <div class="event-month">{{ event.date.split('/')[1] }}/{{ event.date.split('/')[2] }}</div>
-                </div>
-                <div class="event-content">
-                    <h3 class="event-title">{{ event.name }}</h3>
-                    <div class="event-meta">
-                        <span class="event-time">
-                            <i class="fas fa-clock"></i> {{ event.time }}
-                        </span>
-                        <span class="event-location">
-                            <i class="fas fa-map-marker-alt"></i> Main Temple Hall
-                        </span>
-                    </div>
-                    <p class="event-description">{{ event.description }}</p>
-                    <div class="event-actions">
-                        <button class="btn btn-outline event-details-btn" data-event="{{ loop.index0 }}">
-                            <i class="fas fa-info-circle"></i> More Details
-                        </button>
-                    </div>
-                </div>
+<section class="lk-wrap lk-panjika-section" id="monthly-panjika" aria-labelledby="monthly-heading">
+    <div class="lk-panjika-heading"><h2 id="monthly-heading" class="lk-heading">Monthly Panjika</h2><a class="lk-text-link" href="{{ url_for('events_page') }}#monthly-panjika">This month ↗</a></div>
+    <div class="lk-month-layout">
+        <div class="lk-month-card">
+            <div class="lk-month-nav">
+                {% if calendar_grid.previous.year in years %}<a class="lk-month-arrow" href="?year={{ calendar_grid.previous.year }}&amp;month={{ calendar_grid.previous.month }}#monthly-panjika" aria-label="Previous month">‹</a>{% else %}<span class="lk-month-arrow lk-month-disabled" aria-hidden="true">‹</span>{% endif %}
+                <h3>{{ calendar_grid.label }}</h3>
+                {% if calendar_grid.following.year in years %}<a class="lk-month-arrow" href="?year={{ calendar_grid.following.year }}&amp;month={{ calendar_grid.following.month }}#monthly-panjika" aria-label="Next month">›</a>{% else %}<span class="lk-month-arrow lk-month-disabled" aria-hidden="true">›</span>{% endif %}
             </div>
-            {% endfor %}
+            <form class="lk-month-select" method="get" action="{{ url_for('events_page') }}#monthly-panjika">
+                <label>Month<select name="month">{% for value, text in months if value != 'all' %}<option value="{{ value }}"{% if value|int == calendar_grid.month %} selected{% endif %}>{{ text }}</option>{% endfor %}</select></label>
+                <label>Year<select name="year">{% for y in years %}<option value="{{ y }}"{% if y == selected_year %} selected{% endif %}>{{ y }}</option>{% endfor %}</select></label>
+                <button class="lk-button lk-primary" type="submit">Go</button>
+            </form>
+            <table class="lk-month-table" aria-label="{{ calendar_grid.label }}"><thead><tr>{% for day in ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'] %}<th scope="col">{{ day }}</th>{% endfor %}</tr></thead>
+            <tbody>{% for week in calendar_grid.weeks %}<tr>{% for day in week %}<td>{% if day %}<button type="button" class="lk-month-day{% if day.today %} lk-month-today{% endif %}{% if day.fixed or day.observances %} lk-month-fixed{% endif %}" data-date="{{ day.iso }}" data-fixed="{{ day.fixed }}" aria-label="{{ day.iso }}{% if day.fixed %}, {{ day.fixed }}{% elif day.observances %}, {{ day.observances|length }} observances{% endif %}" aria-pressed="false"{% if day.today %} aria-current="date"{% endif %}>{{ day.number }}{% if day.fixed or day.observances %}<span aria-hidden="true" class="lk-month-dot"></span>{% endif %}</button>{% endif %}</td>{% endfor %}</tr>{% endfor %}</tbody></table>
+            <p class="lk-month-legend"><span><i class="lk-month-ring"></i> Today</span><span><i class="lk-month-dot"></i> Observance</span></p>
         </div>
-        {% else %}
-        <div class="no-events">
-            <i class="fas fa-calendar-times"></i>
-            <h3>No Upcoming Events</h3>
-            <p>Please check back soon for upcoming temple events and celebrations.</p>
-        </div>
-        {% endif %}
+        <aside class="lk-month-card lk-month-details" aria-labelledby="lk-day-title">
+            <span class="lk-kicker">Daily Panjika</span><h3 id="lk-day-title">{{ calendar_grid.label }}</h3>
+            <div id="lk-day-data" aria-live="polite"><p>Select a date to view the daily Panjika.</p></div>
+            <p class="lk-calendar-note lk-daily-note">{% if source_available %}Regional Panjika data · IST. Local temple timings may vary.{% else %}Daily source data unavailable. Only fixed civil dates are marked.{% endif %}</p>
+            <script type="application/json" id="lk-panjika-json">{{ daily_data|tojson }}</script>
+        </aside>
     </div>
-</section>
-
-<!-- Past Events -->
-<section class="past-events-section">
-    <div class="container">
-        <h2 class="section-title">
-            <i class="fas fa-history"></i>
-            Recent Celebrations
-        </h2>
-        
-        {% if past_events %}
-        <div class="past-events-grid">
-            {% for event in past_events %}
-            <div class="past-event-card">
-                <div class="past-event-image">
-                    {% if event.name == 'Rath Yatra' %}
-    <img {{ image_attrs('Rath-Yatra-2024.jpg') }}
-         alt="Rath Yatra celebration">
-{% endif %}
-                    <div class="past-event-overlay">
-                        <div class="past-event-date">{{ event.date }}</div>
-                    </div>
-                </div>
-                <div class="past-event-content">
-                    <h3 class="past-event-title">{{ event.name }}</h3>
-                    <p class="past-event-description">{{ event.description }}</p>
-                </div>
-            </div>
-            {% endfor %}
-        </div>
-        {% endif %}
+    {% if source_available %}
+    <div class="lk-month-observances"><div class="lk-panjika-heading"><h3>Observances this month</h3><span class="lk-count">{{ source_month|length }} dates &amp; entries</span></div>
+        {% macro observance(item) %}<article class="lk-month-observance"><div><h4>{{ item.name_en }}</h4><p lang="or">{{ item.name_or }}</p></div><div><strong>{{ item.date_label }}</strong><small>{{ item.tradition|title }}</small></div></article>{% endmacro %}
+        {% for item in source_month[:6] %}{{ observance(item) }}{% else %}<p>No source observances listed this month.</p>{% endfor %}
+        {% if source_month|length > 6 %}<details class="lk-panjika-more"><summary>Show {{ source_month|length - 6 }} more observances</summary>{% for item in source_month[6:] %}{{ observance(item) }}{% endfor %}</details>{% endif %}
     </div>
+    {% endif %}
 </section>
-
-<!-- Festival Calendar -->
-<section class="festival-calendar">
-    <div class="container">
-        <h2 class="section-title">
-            <i class="fas fa-calendar-star"></i>
-            Annual Festival Calendar
-        </h2>
-        
-        <div class="calendar-grid">
-            <div class="festival-month">
-                <h3>Major Festivals</h3>
-                <div class="festival-list">
-                    <div class="festival-item">
-                        <div class="festival-icon">
-                            <i class="fas fa-diya-lamp"></i>
-                        </div>
-                        <div class="festival-info">
-                            <h4>Diwali</h4>
-                            <p>Festival of Lights - October/November</p>
-                        </div>
-                    </div>
-                    
-                    <div class="festival-item">
-                        <div class="festival-icon">
-                            <i class="fas fa-palette"></i>
-                        </div>
-                        <div class="festival-info">
-                            <h4>Holi</h4>
-                            <p>Festival of Colors - March</p>
-                        </div>
-                    </div>
-                    
-                    <div class="festival-item">
-                        <div class="festival-icon">
-                            <i class="fas fa-baby"></i>
-                        </div>
-                        <div class="festival-info">
-                            <h4>Janmashtami</h4>
-                            <p>Krishna's Birthday - August/September</p>
-                        </div>
-                    </div>
-                    
-                    <div class="festival-item">
-                        <div class="festival-icon">
-                            <i class="fas fa-female"></i>
-                        </div>
-                        <div class="festival-info">
-                            <h4>Navratri</h4>
-                            <p>Nine Nights of Goddess - September/October</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="festival-month">
-                <h3>Special Occasions</h3>
-                <div class="festival-list">
-                    <div class="festival-item">
-                        <div class="festival-icon">
-                            <i class="fas fa-chariot"></i>
-                        </div>
-                        <div class="festival-info">
-                            <h4>Rath Yatra</h4>
-                            <p>Chariot Festival - June/July</p>
-                        </div>
-                    </div>
-                    
-                    <div class="festival-item">
-                        <div class="festival-icon">
-                            <i class="fas fa-moon"></i>
-                        </div>
-                        <div class="festival-info">
-                            <h4>Kartik Purnima</h4>
-                            <p>Full Moon Festival - November</p>
-                        </div>
-                    </div>
-                    
-                    <div class="festival-item">
-                        <div class="festival-icon">
-                            <i class="fas fa-sun"></i>
-                        </div>
-                        <div class="festival-info">
-                            <h4>Makar Sankranti</h4>
-                            <p>Harvest Festival - January</p>
-                        </div>
-                    </div>
-                    
-                    <div class="festival-item">
-                        <div class="festival-icon">
-                            <i class="fas fa-leaf"></i>
-                        </div>
-                        <div class="festival-info">
-                            <h4>Ram Navami</h4>
-                            <p>Lord Rama's Birthday - March/April</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+<section class="lk-wrap lk-panjika-section" id="grand-festivals">
+    <div class="lk-panjika-heading"><div><span class="lk-kicker">Annual highlights</span><h2 class="lk-heading">{{ 'Grand festivals' if source_available else 'Seasonal festival guide' }} · {{ selected_year }}</h2></div></div>
+    {% if source_available %}
+    <p class="lk-calendar-note">Source-calculated dates, not confirmed local temple schedules.</p>
+    {% macro grand(item) %}<article class="lk-calendar-card"><span class="lk-calendar-kind">{{ item.tradition|title }}</span><h3>{{ item.name_en }}</h3><p lang="or" class="lk-calendar-odia">{{ item.name_or }}</p><p class="lk-calendar-date">{{ item.date_label }}</p></article>{% endmacro %}
+    <div class="lk-calendar-next">{% for item in grand_festivals[:8] %}{{ grand(item) }}{% else %}<p>No major source festivals listed.</p>{% endfor %}</div>
+    {% if grand_festivals|length > 8 %}<details class="lk-panjika-more"><summary>View all {{ grand_festivals|length }} grand festival entries</summary><div class="lk-calendar-next">{% for item in grand_festivals[8:] %}{{ grand(item) }}{% endfor %}</div></details>{% endif %}
+    {% else %}
+    <p class="lk-calendar-note">No complete daily dataset for this month. These are typical windows, not exact festival dates.</p>
+    <div class="lk-calendar-next">{% for item in month_observances %}<article class="lk-calendar-card"><span class="lk-calendar-kind">{{ item.kind }}</span><h3>{{ item.name }}</h3><p lang="or" class="lk-calendar-odia">{{ item.odia }}</p><p>{{ item.rule }}</p><p class="lk-calendar-date">{{ item.window }}</p></article>{% else %}<p>No seasonal entries for this month.</p>{% endfor %}</div>
+    {% endif %}
 </section>
-
-<!-- Event Participation -->
-<section class="event-participation">
-    <div class="container">
-        <div class="participation-card">
-            <h2>Join Our Celebrations</h2>
-            <p>
-                Be part of our sacred celebrations and experience the joy of community worship. 
-                All are welcome to participate in our festivals and events.
-            </p>
-            <div class="participation-benefits">
-                <div class="benefit-item">
-                    <i class="fas fa-users"></i>
-                    <span>Community Bonding</span>
-                </div>
-                <div class="benefit-item">
-                    <i class="fas fa-heart"></i>
-                    <span>Spiritual Growth</span>
-                </div>
-                <div class="benefit-item">
-                    <i class="fas fa-gift"></i>
-                    <span>Divine Blessings</span>
-                </div>
-                <div class="benefit-item">
-                    <i class="fas fa-music"></i>
-                    <span>Cultural Experience</span>
-                </div>
-            </div>
-            <div class="participation-actions">
-                <a href="{{ url_for('contact') }}" class="btn btn-primary">
-                    <i class="fas fa-envelope"></i> Get Event Updates
-                </a>
-                <a href="{{ url_for('donation') }}" class="btn btn-primary">
-                    <i class="fas fa-hand-holding-heart"></i> Support Events
-                </a>
-            </div>
-        </div>
-    </div>
-</section>
+<div class="lk-wrap lk-panjika-credit"><p>Based on Jagannath and Biraja Panjika traditions when source data is available. Offline dataset: <a href="https://github.com/sakti1977/Odia-Panchang" target="_blank" rel="noopener noreferrer">Odia Panchang by Sakti Prasad Bagchi</a> (2020–2030). Source engine defaults to Bhubaneswar, Odisha. Not an official temple schedule.</p></div>
 {% endblock %}
-
-{% block extra_css %}
-<style>
-.page-hero {
-    height: 60vh;
-   background: linear-gradient(rgba(44, 24, 16, 0.4), rgba(139, 69, 19, 0.6)), var(--temple-hero-image) center /
-    cover no-repeat;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    position: relative;
-    margin-top: 80px;
-}
-
-.page-hero-content {
-    color: var(--text-light);
-    max-width: 600px;
-}
-
-.page-title {
-    font-size: 3rem;
-    margin-bottom: 1rem;
-    text-shadow: 2px 2px 4px rgba(236, 229, 229, 0.7);
-}
-
-.page-subtitle {
-    font-size: 1.2rem;
-    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
-}
-
-.upcoming-events-section {
-    padding: 5rem 0;
-    background: var(--light-cream);
-}
-
-.events-list {
-    max-width: 800px;
-    margin: 0 auto;
-}
-
-.event-item {
-    background: var(--text-light);
-    border-radius: var(--border-radius);
-    margin-bottom: 2rem;
-    box-shadow: 0 10px 30px var(--shadow-light);
-    overflow: hidden;
-    display: flex;
-    transition: var(--transition);
-}
-
-.event-item:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 15px 35px var(--shadow-medium);
-}
-
-.event-date-badge {
-    background: var(--gradient-gold);
-    padding: 2rem 1.5rem;
-    text-align: center;
-    color: var(--text-dark);
-    min-width: 120px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-
-.event-day {
-    font-size: 2.5rem;
-    font-weight: 700;
-    line-height: 1;
-}
-
-.event-month {
-    font-size: 1rem;
-    font-weight: 500;
-    margin-top: 0.5rem;
-}
-
-.event-content {
-    padding: 2rem;
-    flex: 1;
-}
-
-.event-title {
-    color: var(--temple-brown);
-    margin-bottom: 1rem;
-    font-size: 1.5rem;
-}
-
-.event-meta {
-    display: flex;
-    gap: 2rem;
-    margin-bottom: 1rem;
-    flex-wrap: wrap;
-}
-
-.event-time,
-.event-location {
-    color: var(--primary-gold);
-    font-weight: 500;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-}
-
-.event-description {
-    color: var(--text-dark);
-    line-height: 1.6;
-    margin-bottom: 1.5rem;
-}
-
-.event-actions {
-    display: flex;
-    gap: 1rem;
-}
-
-.no-events {
-    text-align: center;
-    padding: 3rem;
-    color: var(--text-dark);
-}
-
-.no-events i {
-    font-size: 4rem;
-    color: var(--primary-gold);
-    margin-bottom: 1rem;
-}
-
-.past-events-section {
-    padding: 5rem 0;
-    background: var(--cream);
-}
-
-.past-events-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 2rem;
-}
-
-.past-event-card {
-    background: var(--text-light);
-    border-radius: var(--border-radius);
-    overflow: hidden;
-    box-shadow: 0 10px 30px var(--shadow-light);
-    transition: var(--transition);
-}
-
-.past-event-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 20px 40px var(--shadow-medium);
-}
-
-.past-event-image {
-    position: relative;
-    height:280px;
-    overflow: hidden;
-}
-
-.past-event-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: var(--transition);
-}
-
-.past-event-overlay {
-    position: absolute;
-    top: 1rem;
-    right: 1rem;
-    background: var(--gradient-gold);
-    color: var(--text-dark);
-    padding: 0.5rem 1rem;
-    border-radius: var(--border-radius);
-    font-weight: 600;
-}
-
-.past-event-card:hover .past-event-image img {
-    transform: scale(1.1);
-}
-
-.past-event-content {
-    padding: 1.5rem;
-}
-
-.past-event-title {
-    color: var(--temple-brown);
-    margin-bottom: 0.5rem;
-}
-
-.past-event-description {
-    color: var(--text-dark);
-    line-height: 1.6;
-}
-
-.festival-calendar {
-    padding: 5rem 0;
-    background: var(--light-cream);
-}
-
-.calendar-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-    gap: 3rem;
-}
-
-.festival-month h3 {
-    color: var(--temple-brown);
-    margin-bottom: 2rem;
-    text-align: center;
-    font-size: 1.5rem;
-}
-
-.festival-list {
-    background: var(--text-light);
-    border-radius: var(--border-radius);
-    padding: 2rem;
-    box-shadow: 0 10px 30px var(--shadow-light);
-}
-
-.festival-item {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    padding: 1rem 0;
-    border-bottom: 1px solid #eee;
-}
-
-.festival-item:last-child {
-    border-bottom: none;
-}
-
-.festival-icon {
-    font-size: 2rem;
-    color: var(--primary-gold);
-    width: 50px;
-    text-align: center;
-}
-
-.festival-info h4 {
-    color: var(--temple-brown);
-    margin-bottom: 0.25rem;
-}
-
-.festival-info p {
-    color: var(--text-dark);
-    font-size: 0.9rem;
-}
-
-.event-participation {
-    padding: 5rem 0;
-    background: var(--cream);
-}
-
-.participation-card {
-    background: var(--text-light);
-    padding: 3rem;
-    border-radius: var(--border-radius);
-    text-align: center;
-    box-shadow: 0 10px 30px var(--shadow-light);
-    max-width: 800px;
-    margin: 0 auto;
-}
-
-.participation-card h2 {
-    color: var(--temple-brown);
-    margin-bottom: 1rem;
-}
-
-.participation-card p {
-    color: var(--text-dark);
-    line-height: 1.6;
-    margin-bottom: 2rem;
-}
-
-.participation-benefits {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 1rem;
-    margin-bottom: 2rem;
-}
-
-.benefit-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.5rem;
-    color: var(--temple-brown);
-    font-weight: 500;
-}
-
-.benefit-item i {
-    font-size: 2rem;
-    color: var(--primary-gold);
-}
-
-.participation-actions {
-    display: flex;
-    gap: 1rem;
-    justify-content: center;
-    flex-wrap: wrap;
-}
-
-@media (max-width: 768px) {
-    .event-item {
-        flex-direction: column;
+{% block extra_js %}
+<script>
+(() => {
+    const days = [...document.querySelectorAll('.lk-month-day')];
+    const title = document.getElementById('lk-day-title');
+    const panel = document.getElementById('lk-day-data');
+    const data = JSON.parse(document.getElementById('lk-panjika-json').textContent);
+    const fmt = new Intl.DateTimeFormat('en-IN', {dateStyle:'long', timeZone:'UTC'});
+    function item(label, value, detail) {
+        if (!value) return;
+        const box = document.createElement('div'); box.className = 'lk-day-item';
+        const name = document.createElement('span'); name.textContent = label;
+        const text = document.createElement('strong'); text.textContent = value;
+        box.append(name, text);
+        if (detail) { const small = document.createElement('small'); small.textContent = detail; box.append(small); }
+        return box;
     }
-    
-    .event-date-badge {
-        min-width: auto;
-        padding: 1rem;
-        flex-direction: row;
-        justify-content: center;
-        gap: 1rem;
+    function endTime(value) {
+        if (!value) return '';
+        const match = value.match(/^(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2})/);
+        return match ? `${fmt.format(new Date(match[1]+'T00:00:00Z'))}, ${match[2]} IST` : value;
     }
-    
-    .event-meta {
-        flex-direction: column;
-        gap: 0.5rem;
+    function selectDay(button) {
+        if (!button) return;
+        days.forEach(day => day.setAttribute('aria-pressed', String(day === button)));
+        const iso = button.dataset.date;
+        title.textContent = fmt.format(new Date(iso+'T00:00:00Z'));
+        panel.replaceChildren();
+        const d = data[iso];
+        const names = d ? [...new Set((d.observances || []).map(f => f.name_en))] : (button.dataset.fixed ? [button.dataset.fixed] : []);
+        const note = document.createElement('div'); note.className='lk-day-observance';
+        note.textContent = names.length ? names.join(' · ') : d ? 'No observances listed' : 'Daily data unavailable';
+        panel.append(note);
+        if (!d) return;
+        const grid = document.createElement('div'); grid.className='lk-day-grid';
+        const entries = [
+            item('Tithi', `${d.paksha_en} ${d.tithi_en}`, d.tithi_or),
+            item('Nakshatra', d.nakshatra_en, d.nakshatra_or),
+            item('Lunar month', d.chandra_masa_en, d.chandra_masa_or),
+            item('Solar month', d.soura_masa_en, d.soura_masa_or),
+            item('Sunrise', d.sunrise), item('Sunset', d.sunset)
+        ];
+        grid.append(...entries.filter(Boolean)); panel.append(grid);
+        const more = document.createElement('details'); more.className='lk-panjika-more lk-day-more';
+        const summary = document.createElement('summary'); summary.textContent='More daily details'; more.append(summary);
+        more.append(...[item('Tithi ends',endTime(d.tithi_end_ts)),item('Nakshatra ends',endTime(d.nakshatra_end_ts)),item('Yoga / Karana',`${d.yoga_en} / ${d.karana_en}`)].filter(Boolean));
+        panel.append(more);
     }
-    
-    .calendar-grid {
-        grid-template-columns: 1fr;
-    }
-    
-    .participation-actions {
-        flex-direction: column;
-        align-items: center;
-    }
-    
-    .participation-actions .btn {
-        width: 100%;
-        max-width: 250px;
-    }
-}
-</style>
+    days.forEach(day => day.addEventListener('click', () => selectDay(day)));
+    selectDay(days.find(day => day.getAttribute('aria-current') === 'date') || days[0]);
+})();
+</script>
 {% endblock %}

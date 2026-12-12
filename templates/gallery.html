@@ -1,499 +1,107 @@
-{% extends "base.html" %}
-
-{% block title %}Temple Gallery - Jagannath And Radhakrishna Temple{% endblock %}
-
+{% extends 'base.html' %}
+{% block title %}Sacred Gallery | Leela Kshetra{% endblock %}
+{% block meta_description %}Discover photographs of Leela Kshetra's deities, temple architecture, sacred festivals and community in Badamandaruni, Odisha.{% endblock %}
 {% block content %}
-<!-- Hero Section -->
-<section class="page-hero">
-    <div class="hero-overlay"></div>
-    <div class="container">
-        <div class="page-hero-content">
-            <h1 class="page-title">Sacred Gallery</h1>
-            <p class="page-subtitle">Witness the divine beauty and spiritual moments of our temple</p>
-        </div>
-    </div>
+{# The existing Flask route supplies canonical manifest filenames. Only this page's
+   selected photos are rendered, so hidden photos never enter the network queue. #}
+{% set groups = {
+    'temple': ['hero.jpg','mandir-entrance.jpg','mandir-front.jpg','all-mandir.jpg','mandir-full.jpg','mandir-collage.jpg','Sacred-Space.jpg','mandir-night.jpg','mandir-night-2.jpg','mandir-night-3.jpg','mandir-shiv.jpg','shiv-mandir-front.jpg','shiv-mandir-top.jpg','nato-mandir.jpg','Garden-mandir.jpg','Garden-mandir-2.jpg'],
+    'deities': ['Lord-Jagannath.jpg','Radha-Krishna.jpg','Lord-Shiva.jpg','Lord-Jagannath1.jpg','Lord-Jagannath2.jpg','Lord-Jagannath4.jpg','deities.jpg','deities-2.jpg','Ganesha-ji.jpg','Lord-Ganesha.jpg','Hanuman-ji.jpg','Lord-Hanuman.jpg','Lord-Kartikeya.jpg','Lord-Vishnu.jpg','Maa-Durga.jpg','Maa-Lakshmi.jpg','Maa-Saraswati.jpg','Sriram-Sita.jpg','Nandi.jpg','Garuda.jpg'],
+    'festivals': ['Rath-Yatra-2024.jpg','chandan-yatra-2025-1.jpg','chandan-yatra-2025-2.jpg','chandan-yatra-2025-3.jpg','chandan-yatra-2025.jpg','chandan-yatra-2024.jpg','chandan-yatra-2024-2.jpg','chandan-yatra-2024-3.jpg','chandan-yatra-2024-4.jpg','mandir-pratishtha-2024.jpg','mandir-pratishtha-2024-2.jpg','mandir-pratishtha-2024-3.jpg'],
+    'community': ['Community.jpg','Community-2.jpg']
+} %}
+{% set labels = {'all':'All photos','temple':'Temple & grounds','deities':'Deities','festivals':'Festivals','community':'Community','other':'Other'} %}
+{% set excluded = ['Bhagavad-Gita.png','Pandit-ji.jpg','Trustee.png','Z1.png','Z2.png','Morning-Meditation.jpeg','Rath-Yatra-blog.jpg','mandir-pratishtha-2024-4.jpg','Culture-through-Dance.jfif','Prasadam.jfif'] %}
+{% set ns = namespace(items=[], known=[]) %}
+{% for category, names in groups.items() %}
+    {% for name in names if name in images %}{% set ns.items = ns.items + [(name, category)] %}{% endfor %}
+    {% set ns.known = ns.known + names %}
+{% endfor %}
+{% for name in images if name not in ns.known and name not in excluded %}{% set ns.items = ns.items + [(name, 'other')] %}{% endfor %}
+{% set featured = ['hero.jpg','Lord-Jagannath.jpg','Rath-Yatra-2024.jpg','mandir-entrance.jpg','Radha-Krishna.jpg','Community.jpg','mandir-night.jpg','Lord-Shiva.jpg','chandan-yatra-2025-1.jpg','Garden-mandir.jpg','Community-2.jpg','mandir-front.jpg'] %}
+{% set ordered = namespace(items=[]) %}
+{% for name in featured %}{% set ordered.items = ordered.items + (ns.items|selectattr('0','equalto',name)|list) %}{% endfor %}
+{% set ns.items = ordered.items + (ns.items|rejectattr('0','in',featured)|list) %}
+{% set category = request.args.get('category','all') %}
+{% if category not in labels %}{% set category = 'all' %}{% endif %}
+{% set filtered = ns.items if category == 'all' else ns.items|selectattr('1','equalto',category)|list %}
+{% set total = filtered|length %}
+{% set pages = [1, (total + 11) // 12]|max %}
+{% set page = [[request.args.get('page',1)|int, 1]|max, pages]|min %}
+{% set start = (page - 1) * 12 %}
+{% set titles = {'hero.jpg':'Temple panorama','all-mandir.jpg':'Temple complex','mandir-front.jpg':'Temple façade','mandir-entrance.jpg':'Temple entrance','mandir-full.jpg':'Temple view','mandir-collage.jpg':'Temple memories','mandir-night.jpg':'Temple after dusk','mandir-night-2.jpg':'Evening temple views','mandir-night-3.jpg':'Temple surroundings','mandir-shiv.jpg':'Shiva shrine','shiv-mandir-front.jpg':'Shiva shrine entrance','shiv-mandir-top.jpg':'Shiva shrine tower','nato-mandir.jpg':'Temple pavilion','Garden-mandir.jpg':'Temple garden','Garden-mandir-2.jpg':'Garden details','Sacred-Space.jpg':'Sacred spaces','Lord-Jagannath.jpg':'Jagannath family darshan','Lord-Jagannath1.jpg':'Jagannath family darshan','Lord-Jagannath2.jpg':'Jagannath family darshan','Lord-Jagannath4.jpg':'Jagannath family darshan','deities.jpg':'Deity details','deities-2.jpg':'Sacred deities','Ganesha-ji.jpg':'Ganesha sculpture','Hanuman-ji.jpg':'Hanuman sculpture','Community.jpg':'Temple community','Community-2.jpg':'Community procession'} %}
+<section class="lk-wrap lk-photo-intro">
+    <nav class="lk-breadcrumb" aria-label="Breadcrumb"><a href="{{ url_for('home') }}">Home</a><span>/</span><span>Gallery</span></nav>
+    <span class="lk-kicker"><span aria-hidden="true">✦</span> Through our lens · ସ୍ମୃତି</span>
+    <h1>Moments of <em>devotion.</em></h1>
+    <p class="lk-lead">A glimpse into the sacred spaces, darshan and celebrations of Leela Kshetra.</p>
 </section>
-
-<!-- Gallery Navigation -->
-<section class="gallery-nav">
-    <div class="container">
-        <div class="gallery-filters">
-            <button class="filter-btn active" data-category="all">All Photos</button>
-            <button class="filter-btn" data-category="deities">Deities</button>
-            <button class="filter-btn" data-category="festivals">Festivals</button>
-            <button class="filter-btn" data-category="architecture">Architecture</button>
-            <button class="filter-btn" data-category="ceremonies">Ceremonies</button>
-            <button class="filter-btn" data-category="community">Community</button>
-        </div>
+<section class="lk-wrap lk-photo-section" id="gallery-collection" aria-label="Temple photographs">
+    <nav class="lk-photo-filters" aria-label="Photo categories">
+        {% for key, label in labels.items() if key != 'other' or ns.items|selectattr('1','equalto','other')|list %}
+        <a href="{{ url_for('gallery', category=key) }}#gallery-collection"{% if category == key %} aria-current="page"{% endif %}>{{ label }}</a>
+        {% endfor %}
+    </nav>
+    <div class="lk-photo-count"><strong>{{ labels[category] }}</strong><span>{% if total %}{{ start + 1 }}–{{ [start + 12,total]|min }} of {{ total }}{% else %}0{% endif %} photos</span></div>
+    <div class="lk-photo-grid">
+        {% for name, kind in filtered[start:start+12] %}
+        {% set title = titles.get(name, name.rsplit('.',1)[0]|replace('-',' ')|title) %}
+        <button class="lk-photo-card" type="button" aria-label="Enlarge {{ title }}" data-title="{{ title }}">
+            <span class="lk-photo-frame"><img {{ image_attrs(name, preferred=480, sizes='(max-width: 600px) 44vw, (max-width: 900px) 45vw, 380px', full=True) }} alt="{{ title }}"><span class="lk-photo-expand" aria-hidden="true">↗</span></span>
+            <span class="lk-photo-caption"><small>{{ labels[kind] }}</small><strong>{{ title }}</strong></span>
+        </button>
+        {% else %}<p class="lk-photo-empty">No photographs in this category yet.</p>{% endfor %}
     </div>
+    {% if pages > 1 %}
+    <nav class="lk-photo-pagination" aria-label="Gallery pages">
+        {% if page > 1 %}<a class="lk-button lk-outline" href="{{ url_for('gallery', category=category, page=page-1) }}#gallery-collection">‹ Previous</a>{% endif %}
+        <span>Page {{ page }} of {{ pages }}</span>
+        {% if page < pages %}<a class="lk-button lk-outline" href="{{ url_for('gallery', category=category, page=page+1) }}#gallery-collection">Next ›</a>{% endif %}
+    </nav>
+    {% endif %}
 </section>
-
-<!-- Gallery Grid -->
-<!-- Gallery Grid -->
-<section class="gallery-section">
-    <div class="container">
-        <div class="gallery-grid" id="gallery-grid">
-            {% for image in images %}
-                {% set filename = image.split('/')[-1] %}
-                {% if 'Jagannath' in filename or 'Krishna' in filename or 'Ganesha' in filename or 'Shiva' in filename or 'Hanuman' in filename or
-                       'Durga' in filename or 'Vishnu' in filename or 'Lakshmi' in filename or 'Saraswati' in filename or 
-                       'Kartikeya' in filename or 'Nandi' in filename or 'Sriram' in filename or 'deities' in filename  %}
-                    {% set category = 'deities' %}
-                {% elif 'Yatra' in filename or 'Aarti' in filename or 'mandir-pratishtha' in filename or 'chandan-yatra-2025' in filename %}
-                    {% set category = 'festivals' %}
-                {% elif 'mandir' in filename or'temple' in filename or 'Garden' in filename or 'Space' in filename %}
-                    {% set category = 'architecture' %}
-                {% elif 'Ceremony' in filename %}
-                    {% set category = 'ceremonies' %}
-                {% elif 'Community' in filename %}
-                    {% set category = 'community' %}
-                {% else %}
-                    {% set category = 'all' %}
-                {% endif %}
-
-                <div class="gallery-item" data-category="{{ category }}">
-                    <img {{ image_attrs(
-        filename,
-        preferred=480,
-        sizes='(max-width: 480px) 92vw, (max-width: 768px) 45vw, 320px',
-        full=True
-     ) }}
-     alt="{{ filename.rsplit('.', 1)[0] | replace('-', ' ') }}">
-                    <div class="gallery-overlay">
-                        <div class="gallery-info">
-                            <h3>{{ filename | replace('.jpg', '') | replace('-', ' ') }}</h3>
-                            <p>{{ category | capitalize }} category</p>
-                        </div>
-                        <div class="gallery-actions">
-                            <button class="gallery-btn" onclick="openLightbox(this)">
-                                <i class="fas fa-expand"></i>
-                            </button>
-                            <button class="gallery-btn" onclick="downloadImage(this)">
-                                <i class="fas fa-download"></i>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            {% endfor %}
-        </div>
-    </div>
-</section>
-
-
-<!-- Load More Section -->
-<section class="load-more-section">
-    <div class="container">
-        <div class="load-more-content">
-            <p>Showing <span id="shown-count">12</span> of <span id="total-count">24</span> photos</p>
-            <button class="btn btn-outline" id="load-more-btn">
-                <i class="fas fa-plus"></i> Load More Photos
-            </button>
-        </div>
-    </div>
-</section>
+<dialog class="lk-darshan-dialog lk-photo-dialog" aria-labelledby="lk-photo-title">
+    <div class="lk-dialog-top"><h2 id="lk-photo-title">Photograph</h2><button class="lk-dialog-close" type="button" aria-label="Close photograph">×</button></div>
+    <img class="lk-dialog-image" alt="">
+    <div class="lk-photo-tools"><button type="button" class="lk-button lk-outline" data-step="-1" aria-label="Previous photograph">‹</button><span aria-live="polite" class="lk-photo-position"></span><button type="button" class="lk-button lk-outline" data-step="1" aria-label="Next photograph">›</button><a class="lk-text-link lk-photo-download" download>Save photo ↓</a></div>
+</dialog>
 {% endblock %}
-
-{% block extra_css %}
-<style>
-.page-hero {
-    height: 60vh;
-   background: linear-gradient(rgba(44, 24, 16, 0.4), rgba(139, 69, 19, 0.6)), var(--temple-hero-image) center /
-    cover no-repeat;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    position: relative;
-    margin-top: 80px;
-}
-
-.page-hero-content {
-    color: var(--text-light);
-    max-width: 600px;
-}
-
-.page-title {
-    font-size: 3rem;
-    margin-bottom: 1rem;
-    text-shadow: 2px 2px 4px rgba(236, 229, 229, 0.7);
-}
-
-.page-subtitle {
-    font-size: 1.2rem;
-    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
-}
-
-.gallery-nav {
-    padding: 2rem 0;
-    background: var(--cream);
-    border-bottom: 1px solid #ddd;
-}
-
-.gallery-filters {
-    display: flex;
-    justify-content: center;
-    gap: 1rem;
-    flex-wrap: wrap;
-}
-
-.filter-btn {
-    padding: 0.75rem 1.5rem;
-    border: 2px solid var(--primary-gold);
-    background: transparent;
-    color: var(--primary-gold);
-    border-radius: var(--border-radius);
-    cursor: pointer;
-    transition: var(--transition);
-    font-weight: 600;
-}
-
-.filter-btn:hover,
-.filter-btn.active {
-    background: var(--primary-gold);
-    color: var(--text-dark);
-}
-
-.gallery-section {
-    padding: 3rem 0;
-    background: var(--light-cream);
-}
-
-.gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 1.5rem;
-}
-
-.gallery-item {
-    position: relative;
-    border-radius: var(--border-radius);
-    overflow: hidden;
-    cursor: pointer;
-    transition: var(--transition);
-    aspect-ratio: 4/3;
-}
-
-.gallery-item:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 15px 35px var(--shadow-medium);
-}
-
-.gallery-item img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: var(--transition);
-}
-
-.gallery-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(to bottom, transparent 0%, rgba(44, 24, 16, 0.8) 100%);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 1rem;
-    opacity: 0;
-    transition: var(--transition);
-}
-
-.gallery-item:hover .gallery-overlay {
-    opacity: 1;
-}
-
-.gallery-item:hover img {
-    transform: scale(1.1);
-}
-
-.gallery-info {
-    align-self: flex-end;
-    color: var(--text-light);
-}
-
-.gallery-info h3 {
-    font-size: 1.1rem;
-    margin-bottom: 0.25rem;
-    color: var(--secondary-gold);
-}
-
-.gallery-info p {
-    font-size: 0.9rem;
-    opacity: 0.9;
-}
-
-.gallery-actions {
-    align-self: flex-start;
-    display: flex;
-    gap: 0.5rem;
-}
-
-.gallery-btn {
-    width: 40px;
-    height: 40px;
-    border: none;
-    background: var(--primary-gold);
-    color: var(--text-dark);
-    border-radius: 50%;
-    cursor: pointer;
-    transition: var(--transition);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.gallery-btn:hover {
-    background: var(--secondary-gold);
-    transform: scale(1.1);
-}
-
-.load-more-section {
-    padding: 3rem 0;
-    background: var(--cream);
-    text-align: center;
-}
-
-.load-more-content p {
-    color: var(--text-dark);
-    margin-bottom: 1rem;
-    font-size: 1.1rem;
-}
-
-/* Lightbox Styles */
-.lightbox {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.95);
-    z-index: 2000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    visibility: hidden;
-    transition: var(--transition);
-}
-
-.lightbox.active {
-    opacity: 1;
-    visibility: visible;
-}
-
-.lightbox-content {
-    position: relative;
-    max-width: 90%;
-    max-height: 90%;
-    text-align: center;
-}
-
-.lightbox img {
-    max-width: 100%;
-    max-height: 80vh;
-    border-radius: var(--border-radius);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-}
-
-.lightbox-info {
-    color: var(--text-light);
-    margin-top: 1rem;
-}
-
-.lightbox-info h3 {
-    color: var(--secondary-gold);
-    margin-bottom: 0.5rem;
-}
-
-.lightbox-close {
-    position: absolute;
-    top: -50px;
-    right: -50px;
-    width: 50px;
-    height: 50px;
-    background: var(--primary-gold);
-    color: var(--text-dark);
-    border: none;
-    border-radius: 50%;
-    font-size: 1.5rem;
-    cursor: pointer;
-    transition: var(--transition);
-}
-
-.lightbox-close:hover {
-    background: var(--secondary-gold);
-    transform: scale(1.1);
-}
-
-.lightbox-nav {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 50px;
-    height: 50px;
-    background: var(--primary-gold);
-    color: var(--text-dark);
-    border: none;
-    border-radius: 50%;
-    font-size: 1.2rem;
-    cursor: pointer;
-    transition: var(--transition);
-}
-
-.lightbox-nav:hover {
-    background: var(--secondary-gold);
-}
-
-.lightbox-prev {
-    left: -70px;
-}
-
-.lightbox-next {
-    right: -70px;
-}
-
-@media (max-width: 768px) {
-    .gallery-grid {
-        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-        gap: 1rem;
-    }
-    
-    .gallery-filters {
-        justify-content: flex-start;
-        overflow-x: auto;
-        padding-bottom: 1rem;
-    }
-    
-    .filter-btn {
-        white-space: nowrap;
-        flex-shrink: 0;
-    }
-    
-    .lightbox-close {
-        top: -40px;
-        right: -40px;
-        width: 40px;
-        height: 40px;
-        font-size: 1.2rem;
-    }
-    
-    .lightbox-nav {
-        width: 40px;
-        height: 40px;
-        font-size: 1rem;
-    }
-    
-    .lightbox-prev {
-        left: -50px;
-    }
-    
-    .lightbox-next {
-        right: -50px;
-    }
-}
-
-@media (max-width: 480px) {
-    .gallery-grid {
-        grid-template-columns: 1fr;
-    }
-}
-</style>
-{% endblock %}
-
 {% block extra_js %}
 <script>
-document.addEventListener('DOMContentLoaded', function() {
-    // Gallery filtering
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    const galleryItems = document.querySelectorAll('.gallery-item');
-    
-    filterButtons.forEach(button => {
-        button.addEventListener('click', function() {
-            filterButtons.forEach(btn => btn.classList.remove('active'));
-            this.classList.add('active');
-            
-            const category = this.dataset.category;
-            
-            galleryItems.forEach(item => {
-                if (category === 'all' || item.dataset.category === category) {
-                    item.style.display = 'block';
-                } else {
-                    item.style.display = 'none';
-                }
-            });
-        });
+(() => {
+    const cards = [...document.querySelectorAll('.lk-photo-card')];
+    const viewer = document.querySelector('.lk-photo-dialog');
+    const photo = viewer.querySelector('img');
+    const title = viewer.querySelector('h2');
+    const position = viewer.querySelector('.lk-photo-position');
+    const download = viewer.querySelector('.lk-photo-download');
+    const steps = [...viewer.querySelectorAll('[data-step]')];
+    let index = 0, opener;
+    function show(i) {
+        if (i < 0 || i >= cards.length) return;
+        index = i;
+        const card = cards[i], image = card.querySelector('img');
+        const src = image.dataset.full || image.currentSrc || image.src;
+        title.textContent = card.dataset.title;
+        photo.alt = image.alt;
+        photo.src = src;
+        download.href = src;
+        position.textContent = `${i+1} / ${cards.length}`;
+        steps[0].disabled = i === 0;
+        steps[1].disabled = i === cards.length - 1;
+    }
+    cards.forEach((card, i) => card.addEventListener('click', () => {
+        opener = card;
+        if (typeof viewer.showModal !== 'function') { location.href = card.querySelector('img').dataset.full || card.querySelector('img').src; return; }
+        show(i); viewer.showModal();
+    }));
+    steps.forEach(button => button.addEventListener('click', () => show(index + Number(button.dataset.step))));
+    viewer.querySelector('.lk-dialog-close').addEventListener('click', () => viewer.close());
+    viewer.addEventListener('click', event => { if (event.target === viewer) viewer.close(); });
+    viewer.addEventListener('keydown', event => {
+        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') { event.preventDefault(); show(index + (event.key === 'ArrowLeft' ? -1 : 1)); }
     });
-});
-
-// Lightbox functionality
-function openLightbox(button) {
-    const galleryItem = button.closest('.gallery-item');
-    const img = galleryItem.querySelector('img');
-    const info = galleryItem.querySelector('.gallery-info');
-    
-    // Create lightbox if it doesn't exist
-    let lightbox = document.querySelector('.lightbox');
-    if (!lightbox) {
-        lightbox = document.createElement('div');
-        lightbox.className = 'lightbox';
-        lightbox.innerHTML = `
-            <div class="lightbox-content">
-                <img alt="">
-                <div class="lightbox-info">
-                    <h3></h3>
-                    <p></p>
-                </div>
-                <button class="lightbox-close">&times;</button>
-                <button class="lightbox-nav lightbox-prev">&#8249;</button>
-                <button class="lightbox-nav lightbox-next">&#8250;</button>
-            </div>
-        `;
-        document.body.appendChild(lightbox);
-        
-        // Close lightbox events
-        lightbox.querySelector('.lightbox-close').addEventListener('click', closeLightbox);
-        lightbox.addEventListener('click', function(e) {
-            if (e.target === lightbox) closeLightbox();
-        });
-        
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') closeLightbox();
-        });
-    }
-    
-    // Set lightbox content
-    const lightboxImg = lightbox.querySelector('img');
-    const lightboxTitle = lightbox.querySelector('h3');
-    const lightboxDesc = lightbox.querySelector('p');
-    
-    lightboxImg.src = img.dataset.full || img.currentSrc || img.src;
-    lightboxImg.alt = img.alt;
-    lightboxTitle.textContent = info.querySelector('h3').textContent;
-    lightboxDesc.textContent = info.querySelector('p').textContent;
-    
-    // Show lightbox
-    lightbox.classList.add('active');
-    document.body.style.overflow = 'hidden';
-}
-
-function closeLightbox() {
-    const lightbox = document.querySelector('.lightbox');
-    if (lightbox) {
-        lightbox.classList.remove('active');
-        document.body.style.overflow = '';
-    }
-}
-
-function downloadImage(button) {
-    const galleryItem = button.closest('.gallery-item');
-    const img = galleryItem.querySelector('img');
-    
-    const link = document.createElement('a');
-    link.href = img.dataset.full || img.currentSrc || img.src;
-    link.download = img.alt || 'temple-image';
-    link.click();
-}
+    viewer.addEventListener('close', () => { photo.removeAttribute('src'); opener?.focus(); });
+})();
 </script>
 {% endblock %}

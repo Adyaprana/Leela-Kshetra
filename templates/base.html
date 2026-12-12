@@ -2,155 +2,135 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Jagannath And Radhakrishna Temple{% endblock %}</title>
-    <link rel="icon" 
-      href="{{ url_for('static', filename='images/favicon.png') }}" 
-      type="image/png">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-    
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Leela Kshetra | Jagannath & Radhakrishna Temple{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}Explore Leela Kshetra, the Jagannath and Radhakrishna Temple in Badamandaruni, Odisha. Discover deities, festivals and spiritual wisdom.{% endblock %}">
+    <meta name="theme-color" content="#fffcf6">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/favicon.png') }}">
     {% block extra_css %}{% endblock %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}">
 </head>
-<body>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="nav-brand">
-                <span class="nav-icon">ॐ</span>
-                <span class="nav-title">ଜୟ ଜଗନ୍ନାଥ</span>
-            </div>
-            
-            <div class="nav-menu" id="nav-menu">
-                <a href="{{ url_for('home') }}" class="nav-link {% if request.endpoint == 'home' %}active{% endif %}">
-                    Home
-                </a>
-                <a href="{{ url_for('about') }}" class="nav-link {% if request.endpoint == 'about' %}active{% endif %}">
-                    About
-                </a>
-                <a href="{{ url_for('deities') }}" class="nav-link {% if request.endpoint == 'deities' %}active{% endif %}">
-                    Deities
-                </a>
-                <a href="{{ url_for('services') }}" class="nav-link {% if request.endpoint == 'services' %}active{% endif %}">
-                    Services
-                </a>
-                <a href="{{ url_for('blog') }}" class="nav-link {% if request.endpoint == 'blog' %}active{% endif %}">
-                    blog
-                </a>
-                <a href="{{ url_for('quotes_page') }}" class="nav-link {% if request.endpoint == 'quotes_page' %}active{% endif %}">
-                    quotes
-                </a>
-                <a href="{{ url_for('events_page') }}" class="nav-link {% if request.endpoint == 'events_page' %}active{% endif %}">
-                    Events
-                </a>
-                <a href="{{ url_for('visit') }}" class="nav-link {% if request.endpoint == 'visit' %}active{% endif %}">
-                    Visit
-                </a>
-                <a href="{{ url_for('donation') }}" class="nav-link {% if request.endpoint == 'donation' %}active{% endif %}">
-                    Donate
-                </a>
-                <a href="{{ url_for('gallery') }}" class="nav-link {% if request.endpoint == 'gallery' %}active{% endif %}">
-                    Gallery
-                </a>
-                <a href="{{ url_for('contact') }}" class="nav-link {% if request.endpoint == 'contact' %}active{% endif %}">
-                    Contact
-                </a>
-         
-            </div>
-            
-            <div class="nav-toggle" id="nav-toggle">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
+<body class="lk-modern">
+    {% macro nav_link(endpoint, label, extra='') %}
+    <a class="lk-nav-link {{ extra }}" href="{{ url_for(endpoint) }}"{% if request.endpoint == endpoint %} aria-current="page"{% endif %}>{{ label }}</a>
+    {% endmacro %}
+
+    <a class="lk-skip" href="#main-content">Skip to content</a>
+    <header class="lk-header" id="lk-header">
+        <div class="lk-topbar">
+            <div class="lk-wrap lk-top-inner">
+                <span lang="or">ଓଁ ଜୟ ଜଗନ୍ନାଥ</span>
+                <span>Badamandaruni, Odisha</span>
             </div>
         </div>
-    </nav>
-
-    <!-- Flash Messages -->
-    {% with messages = get_flashed_messages(with_categories=true) %}
-        {% if messages %}
-            <div class="flash-messages">
-                {% for category, message in messages %}
-                    <div class="flash-message flash-{{ category }}">
-                        <span class="flash-icon">⭕</span>
-                        {{ message }}
-                        <button class="flash-close">&times;</button>
+        <div class="lk-wrap lk-nav">
+            <a class="lk-brand" href="{{ url_for('home') }}" aria-label="Leela Kshetra home">
+                <img src="{{ url_for('static', filename='images/favicon.png') }}" width="48" height="48" alt="">
+                <span><strong lang="or">ଲୀଳାକ୍ଷେତ୍ର</strong><small>LEELA KSHETRA</small></span>
+            </a>
+            <button class="lk-menu-toggle" type="button" aria-expanded="false" aria-controls="lk-menu" aria-label="Open navigation">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+            <nav id="lk-menu" class="lk-menu" aria-label="Main navigation">
+                {{ nav_link('home', 'Home') }}
+                {{ nav_link('about', 'About') }}
+                {{ nav_link('deities', 'Deities') }}
+                {{ nav_link('events_page', 'Festivals') }}
+                {{ nav_link('gallery', 'Gallery') }}
+                <details class="lk-dropdown">
+                    <summary class="lk-nav-link">Explore <span aria-hidden="true">⌄</span></summary>
+                    <div class="lk-dropdown-panel">
+                        {{ nav_link('services', 'Puja Services') }}
+                        {{ nav_link('blog', 'Articles') }}
+                        {{ nav_link('quotes_page', 'Spiritual Wisdom') }}
                     </div>
-                {% endfor %}
-            </div>
-        {% endif %}
+                </details>
+                {{ nav_link('visit', 'Visit') }}
+                {{ nav_link('donation', 'Donate', 'lk-donate') }}
+            </nav>
+        </div>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="lk-flashes lk-wrap" aria-live="polite">
+        {% for category, message in messages %}
+        <div class="lk-flash"><span>{{ message }}</span><button type="button" aria-label="Dismiss message">×</button></div>
+        {% endfor %}
+    </div>
+    {% endif %}
     {% endwith %}
 
-    <!-- Main Content -->
-    <main class="main-content">
+    <main id="main-content" tabindex="-1" class="lk-main">
         {% block content %}{% endblock %}
     </main>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="footer-content">
-            <div class="footer-section">
-                <h4 class="footer-title">
-                    <span class="footer-icon">ॐ</span>
-                    ଲୀଳାକ୍ଷେତ୍ର, ବଡମନ୍ଦାରୁଣୀ
-                </h4>
-                <p class="footer-description">
-                    Experience divine peace and spiritual awakening at our sacred temple. 
-                    Join us in celebrating the rich heritage of Hindu culture and devotion.
-                </p>
+    <footer class="lk-footer">
+        <div class="lk-wrap lk-footer-grid">
+            <div class="lk-footer-brand">
+                <a class="lk-brand" href="{{ url_for('home') }}">
+                    <img src="{{ url_for('static', filename='images/favicon.png') }}" width="48" height="48" alt="">
+                    <span><strong lang="or">ଲୀଳାକ୍ଷେତ୍ର</strong><small>LEELA KSHETRA</small></span>
+                </a>
+                <p>Jagannath & Radhakrishna Temple<br>Badamandaruni, Odisha</p>
+                <p class="lk-footer-blessing" lang="or">ଜୟ ଜଗନ୍ନାଥ</p>
             </div>
-            
-            <div class="footer-section">
-                <h4 class="footer-subtitle">Quick Links</h4>
-                <ul class="footer-links">
-                    <li><a href="{{ url_for('home') }}">Home</a></li>
-                    <li><a href="{{ url_for('about') }}">About Us</a></li>
-                    <li><a href="{{ url_for('deities') }}">Our Deities</a></li>
-                    <li><a href="{{ url_for('events_page') }}">Events</a></li>
-                    <li><a href="{{ url_for('quotes_page') }}">Quotes</a></li>
-                </ul>
+            <div>
+                <h2>Discover</h2>
+                <a href="{{ url_for('about') }}">Our Temple</a>
+                <a href="{{ url_for('deities') }}">Deities</a>
+                <a href="{{ url_for('events_page') }}">Festivals</a>
+                <a href="{{ url_for('gallery') }}">Gallery</a>
             </div>
-            
-            <div class="footer-section">
-                <h4 class="footer-subtitle">Services</h4>
-                <ul class="footer-links">
-                    <li><a href="{{ url_for('blog') }}">Blog</a></li>
-                    <li><a href="{{ url_for('services') }}">Puja Services</a></li>
-                    <li><a href="{{ url_for('donation') }}">Donations</a></li>
-                    <li><a href="{{ url_for('visit') }}">Visit Us</a></li>
-                    <li><a href="{{ url_for('gallery') }}">Gallery</a></li>
-                    <li><a href="{{ url_for('contact') }}">Contact Us</a></li>
-                </ul>
+            <div>
+                <h2>Devotees</h2>
+                <a href="{{ url_for('services') }}">Puja Services</a>
+                <a href="{{ url_for('quotes_page') }}">Spiritual Wisdom</a>
+                <a href="{{ url_for('blog') }}">Articles</a>
+                <a href="{{ url_for('donation') }}">Support the Temple</a>
             </div>
-            
-            <div class="footer-section">
-                <h4 class="footer-subtitle">Contact Info</h4>
-                <div class="contact-info">
-                    <p><span class="contact-icon">⭕</span> P8XF+27V, Badamandaruni, Odisha 756034</p>
-                    <p><span class="contact-icon">⭕</span> +91 9438752572, 8556093686</p>
-                    <p><span class="contact-icon">⭕</span> leelakhatra@gmail.com</p>
-                </div>
+            <div>
+                <h2>Connect</h2>
+                <address>P8XF+27V, Badamandaruni,<br>Odisha 756034</address>
+                <a href="tel:+919438752572">+91 94387 52572</a>
+                <a href="tel:+918556093686">+91 85560 93686</a>
+                <a href="mailto:leelakhatra@gmail.com">leelakhatra@gmail.com</a>
+                <a href="{{ url_for('visit') }}#temple-contact">Visit &amp; contact</a>
             </div>
         </div>
-        
-        <div class="footer-bottom">
-            <div class="footer-bottom-content">
-                <p>&copy; {{ current_year }} Jagannath And Radhakrishna Temple. All Rights Reserved.</p>
-<p>Built with devotion and love by 
-    <a href="https://www.adyaprana.com/" target="_blank" rel="noopener noreferrer">
-        Adyaprana Pradhan
-    </a>
-</p>
-
-            </div>
+        <div class="lk-wrap lk-footer-bottom">
+            <span>© {{ current_year }} Leela Kshetra</span>
+            <span>Designed & developed by <a href="https://www.adyaprana.com/" target="_blank" rel="noopener noreferrer">Adyaprana Pradhan</a></span>
         </div>
     </footer>
-
-    <!-- Scripts -->
-    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script>
+        (() => {
+            const header = document.querySelector('.lk-header');
+            const toggle = header.querySelector('.lk-menu-toggle');
+            const menu = header.querySelector('.lk-menu');
+            const explore = header.querySelector('.lk-dropdown');
+            header.classList.add('lk-enhanced');
+            function setMenu(open) {
+                menu.classList.toggle('lk-open', open);
+                toggle.setAttribute('aria-expanded', String(open));
+                toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+                if (!open) explore.open = false;
+            }
+            toggle.addEventListener('click', () => setMenu(!menu.classList.contains('lk-open')));
+            document.addEventListener('click', e => {
+                if (!header.contains(e.target)) setMenu(false);
+                else if (!explore.contains(e.target)) explore.open = false;
+            });
+            document.addEventListener('keydown', e => {
+                if (e.key !== 'Escape') return;
+                if (explore.open) { explore.open = false; explore.querySelector('summary').focus(); }
+                else if (menu.classList.contains('lk-open')) { setMenu(false); toggle.focus(); }
+            });
+            matchMedia('(max-width: 1050px)').addEventListener('change', () => setMenu(false));
+            document.querySelectorAll('.lk-flash button').forEach(button => button.addEventListener('click', () => button.parentElement.remove()));
+            document.querySelector('.lk-skip').addEventListener('click', e => e.stopImmediatePropagation());
+        })();
+    </script>
     {% block extra_js %}{% endblock %}
 </body>
 </html>

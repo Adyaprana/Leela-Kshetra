@@ -1,0 +1,14 @@
+<aside class="lk-today" aria-label="Today's Panjika">
+    <div class="lk-today-date">
+        <span class="lk-today-icon" aria-hidden="true">☉</span>
+        <div><span class="lk-kicker">Today · ଆଜି</span><strong>{{ today_summary.date_label }}</strong></div>
+    </div>
+    <div class="lk-today-info">
+        {% if today_summary.available %}
+        <span class="lk-today-tithi">{{ today_summary.paksha }} {{ today_summary.tithi }} <span lang="or">· {{ today_summary.tithi_or }}</span></span>
+        {% else %}<span class="lk-today-tithi">Daily Panjika unavailable</span>{% endif %}
+        {% if today_summary.observances %}<p>{{ today_summary.observances|join(' · ') }}</p>
+        {% elif today_summary.available %}<p>No observances listed for today.</p>{% else %}<p>See the seasonal festival guide.</p>{% endif %}
+    </div>
+    {% if request.endpoint == 'home' %}<a class="lk-text-link" href="{{ url_for('events_page') }}#monthly-panjika">Open Panjika <span aria-hidden="true">↗</span></a>{% endif %}
+</aside>

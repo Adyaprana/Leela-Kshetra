@@ -1,137 +1,115 @@
 {% extends "base.html" %}
-
-{% block title %}Home - Jagannath And Radhakrishna Temple{% endblock %}
-
+{% block title %}Leela Kshetra | A sacred home of devotion{% endblock %}
 {% block content %}
-<!-- Hero Section -->
-<section class="hero">
-    <div class="hero-overlay"></div>
-    <div class="hero-content">
-        <div class="hero-text">
-            <h1 class="hero-title">
-                <span class="sanskrit">ॐ नमो भगवते वासुदेवाय</span>
-                <span class="english">Welcome to Divine Sanctuary</span>
-            </h1>
-            <p class="hero-subtitle">
-                Discover peace, spirituality, and divine blessings at our sacred temple
-            </p>
-            <div class="hero-buttons">
-                <a href="{{ url_for('events_page') }}" class="hero-btn btn-primary">
-                    Explore Events
-                </a>
-                <a href="{{ url_for('gallery') }}" class="hero-btn btn-secondary">
-                    View Gallery
-                </a>
-            </div>
+<section class="lk-hero lk-wrap">
+    <div class="lk-hero-copy">
+        {% if today_summary is defined and today_summary.date %}
+        <a class="lk-home-date" href="{{ url_for('events_page') }}" aria-label="Today's date and festivals — open Panjika"><time datetime="{{ today_summary.date.isoformat() }}">{{ today_summary.date.day }} {{ today_summary.date.strftime('%b %Y') }}</time>{% if today_summary.observances %}<span class="lk-home-festival">{{ today_summary.observances|join(' · ') }}</span>{% endif %}<span aria-hidden="true">↗</span></a>
+        {% endif %}
+        <span class="lk-kicker"><span aria-hidden="true">✦</span> A sacred space in Odisha</span>
+        <p class="lk-mantra" lang="sa">ॐ नमो भगवते वासुदेवाय</p>
+        <h1>Where faith<br>finds <em>peace.</em></h1>
+        <p class="lk-lead">Welcome to Leela Kshetra, the sacred abode of Lord Jagannath and Radhakrishna in Badamandaruni.</p>
+        <div class="lk-actions">
+            <a class="lk-button lk-primary" href="{{ url_for('visit') }}">Plan your visit <span aria-hidden="true">↗</span></a>
+            <a class="lk-button lk-outline" href="{{ url_for('about') }}">Discover the temple</a>
         </div>
+        <p class="lk-hero-note"><span aria-hidden="true">❖</span> Devotion · Heritage · Community</p>
+    </div>
+    <figure class="lk-hero-figure">
+        <div class="lk-hero-image">
+            <img src="{{ url_for('static', filename='images/optimized/hero-1024.webp') }}"
+                srcset="{{ url_for('static', filename='images/optimized/hero-480.webp') }} 480w, {{ url_for('static', filename='images/optimized/hero-768.webp') }} 768w, {{ url_for('static', filename='images/optimized/hero-1024.webp') }} 1024w, {{ url_for('static', filename='images/optimized/hero-1440.webp') }} 1440w"
+                sizes="(max-width: 760px) 92vw, (max-width: 1250px) 48vw, 590px"
+                width="1024" height="538" fetchpriority="high" alt="Leela Kshetra temple">
+        </div>
+        <figcaption><span lang="or">ଲୀଳାକ୍ଷେତ୍ର</span><span>Jagannath & Radhakrishna Temple</span></figcaption>
+    </figure>
+</section>
+
+<section class="lk-wrap lk-quick" aria-label="Explore the temple">
+    {% for endpoint, number, title, subtitle in [
+        ('deities','01','Divine Darshan','Meet our sacred deities'),
+        ('events_page','02','Festivals','Explore sacred observances'),
+        ('services','03','Puja Services','Discover devotional traditions'),
+        ('gallery','04','Sacred Moments','Explore our photo gallery')
+    ] %}
+    <a class="lk-quick-card" href="{{ url_for(endpoint) }}">
+        <span class="lk-card-number">{{ number }}</span><span class="lk-arrow" aria-hidden="true">↗</span>
+        <h2>{{ title }}</h2><p>{{ subtitle }}</p>
+    </a>
+    {% endfor %}
+</section>
+
+<section class="lk-section lk-wrap lk-story">
+    <figure class="lk-story-photo">
+        <img {{ image_attrs('mandir-front.jpg', preferred=768, sizes='(max-width: 760px) 92vw, 450px') }} alt="Front view of the temple">
+        <figcaption>Our temple in Badamandaruni</figcaption>
+    </figure>
+    <div>
+        <span class="lk-kicker">Our sacred home</span>
+        <h2 class="lk-heading">Rooted in devotion.<br>Open to all.</h2>
+        <p class="lk-lead">A place to discover spiritual peace, celebrate the traditions of Odisha and come together in devotion to Lord Jagannath and Radhakrishna.</p>
+        <a class="lk-text-link" href="{{ url_for('about') }}">Explore our temple <span aria-hidden="true">→</span></a>
     </div>
 </section>
 
-<!-- Daily Quote Section -->
-<section class="daily-quote">
-    <div class="container">
-        <div class="quote-card">
-            <div class="quote-icon">ॐ</div>
-            <h2 class="section-title">Daily Spiritual Wisdom</h2>
-            {% if quotes %}
-                <blockquote class="quote-text">
-                    "{{ quotes[0].text }}"
-                </blockquote>
-                <cite class="quote-source">- {{ quotes[0].source }}</cite>
-            {% endif %}
+<section class="lk-section lk-soft-section">
+    <div class="lk-wrap">
+        <div class="lk-section-head">
+            <div><span class="lk-kicker">Divine presence</span><h2 class="lk-heading">Sacred deities</h2></div>
+            <a class="lk-text-link" href="{{ url_for('deities') }}">All deities <span aria-hidden="true">↗</span></a>
         </div>
-    </div>
-</section>
-
-<!-- Upcoming Events Section -->
-<section class="upcoming-events">
-    <div class="container">
-        <h2 class="section-title">
-            <span class="section-icon">⭕</span>
-            Upcoming Sacred Events
-        </h2>
-        <div class="events-grid">
-            {% for event in events %}
-            <div class="event-card">
-                <div class="event-date">
-                    <span class="date-day">{{ event.date.split('/')[0] }}</span>
-                    <span class="date-month">{{ event.date.split('/')[1] }}/{{ event.date.split('/')[2] }}</span>
-                </div>
-                <div class="event-content">
-                    <h3 class="event-title">{{ event.name }}</h3>
-                    <p class="event-time">
-                        <span class="time-icon">⭕</span> {{ event.time }}
-                    </p>
-                    <p class="event-description">{{ event.description[:100] }}...</p>
-                    <a href="{{ url_for('events_page') }}" class="event-link">
-                        Learn More
-                    </a>
-                </div>
-            </div>
+        <div class="lk-deity-grid">
+            {% for name, image, subtitle in [('Lord Jagannath','Lord-Jagannath.jpg','Lord of the Universe'),('Radha Krishna','Radha-Krishna.jpg','Divine love and devotion'),('Lord Shiva','Lord-Shiva.jpg','The divine presence')] %}
+            <a class="lk-deity-card" href="{{ url_for('deities') }}">
+                <div class="lk-deity-photo"><img {{ image_attrs(image, preferred=480, sizes='(max-width: 520px) 240px, (max-width: 760px) 40vw, 260px') }} alt="{{ name }}"></div>
+                <div class="lk-card-info"><div><h3>{{ name }}</h3><p>{{ subtitle }}</p></div><span class="lk-arrow" aria-hidden="true">↗</span></div>
+            </a>
             {% endfor %}
         </div>
     </div>
 </section>
 
-<!-- Gallery Preview Section -->
-<section class="gallery-preview">
-    <div class="container">
-        <h2 class="section-title">
-            <span class="section-icon">❕</span>
-            Sacred Moments
-        </h2>
-        <div class="gallery-grid">
-            <div class="gallery-item">
-                <img {{ image_attrs('Lord-Jagannath.jpg') }} alt="Lord Jagannath">
-                <div class="gallery-overlay">
-                    <span class="gallery-title">Lord Jagannath</span>
-                </div>
-            </div>
-            <div class="gallery-item">
-                <img {{ image_attrs('Sacred-Space.jpg') }} alt="All Temple">
-                <div class="gallery-overlay">
-                    <span class="gallery-title">Sacred Space</span>
-                </div>
-            </div>
-            <div class="gallery-item">
-                <img {{ image_attrs('chandan-yatra-2024-2.jpg') }} alt="night view">
-                <div class="gallery-overlay">
-                    <span class="gallery-title">Night View</span>
-                </div>
-            </div>
-            <div class="gallery-item">
-                <img {{ image_attrs('Garden-mandir.jpg') }} alt="Temple Garden">
-                <div class="gallery-overlay">
-                    <span class="gallery-title">Temple Garden</span>
-                </div>
-            </div>
+<section class="lk-section lk-wrap">
+    <div class="lk-festival">
+        <div>
+            <span class="lk-kicker">Sacred celebrations</span>
+            <h2 class="lk-heading">A year of devotion.</h2>
+            <p class="lk-lead">From Rath Yatra to Chandan Yatra, explore the festivals and traditions that bring devotees together.</p>
+            <a class="lk-button lk-primary" href="{{ url_for('events_page') }}">Explore festivals <span aria-hidden="true">↗</span></a>
         </div>
-        <div class="gallery-cta">
-            <a href="{{ url_for('gallery') }}" class="btn btn-outline">
-                View Complete Gallery
-            </a>
-        </div>
+        <img {{ image_attrs('Rath-Yatra-2024.jpg', preferred=768, sizes='(max-width: 760px) 85vw, 450px') }} alt="Rath Yatra celebrations">
     </div>
 </section>
 
-<!-- Call to Action Section -->
-<section class="cta-section">
-    <div class="container">
-        <div class="cta-content">
-            <h2 class="cta-title">Join Our Sacred Community</h2>
-            <p class="cta-description">
-                Be part of our spiritual journey and receive blessings from the divine. 
-                Your support helps us maintain this sacred space for all devotees.
-            </p>
-            <div class="cta-buttons">
-                <a href="{{ url_for('donation') }}" class="btn btn-primary">
-                    Make a Donation
-                </a>
-                <a href="{{ url_for('visit') }}" class="btn btn-secondary">
-                    Plan Your Visit
-                </a>
-            </div>
-        </div>
+{% if quotes %}
+<section class="lk-wrap lk-wisdom" aria-label="Spiritual wisdom">
+    <div class="lk-wisdom-mark" lang="sa" aria-hidden="true">ॐ</div>
+    <div><span class="lk-kicker">A moment of reflection</span><blockquote>“{{ quotes[0].text }}”</blockquote><cite>{{ quotes[0].source }}</cite></div>
+    <a class="lk-text-link" href="{{ url_for('quotes_page') }}">More wisdom <span aria-hidden="true">→</span></a>
+</section>
+{% endif %}
+
+<section class="lk-section lk-wrap">
+    <div class="lk-section-head">
+        <div><span class="lk-kicker">Through our lens</span><h2 class="lk-heading">Sacred moments</h2></div>
+        <a class="lk-text-link" href="{{ url_for('gallery') }}">View gallery <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="lk-gallery-grid">
+        {% for image, title in [('Sacred-Space.jpg','Sacred spaces'),('chandan-yatra-2024-2.jpg','Celebrations'),('Garden-mandir.jpg','Temple surroundings')] %}
+        <a class="lk-gallery-card" href="{{ url_for('gallery') }}">
+            <div><img {{ image_attrs(image, preferred=480, sizes='(max-width: 520px) 92vw, (max-width: 760px) 44vw, 380px') }} alt="{{ title }}"></div>
+            <span>{{ title }} <span aria-hidden="true">↗</span></span>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="lk-community">
+    <div class="lk-wrap lk-community-inner">
+        <div><span class="lk-kicker">Together in faith</span><h2 class="lk-heading">Be part of our sacred journey.</h2><p>Help support the temple and its traditions.</p></div>
+        <div class="lk-actions"><a class="lk-button lk-primary" href="{{ url_for('donation') }}">Support the temple</a><a class="lk-button lk-outline" href="{{ url_for('visit') }}#temple-contact">Get in touch</a></div>
     </div>
 </section>
 {% endblock %}
