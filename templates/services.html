@@ -1,437 +1,63 @@
-{% extends "base.html" %}
-
-{% block title %}Our Services - Jagannath And Radhakrishna Temple{% endblock %}
-
+{% extends 'base.html' %}
+{% block title %}Puja Services | Leela Kshetra{% endblock %}
+{% block meta_description %}Explore daily aarti, puja, sacred ceremonies and community services at Leela Kshetra in Badamandaruni, Odisha.{% endblock %}
 {% block content %}
-<!-- Hero Section -->
-<section class="page-hero">
-    <div class="hero-overlay"></div>
-    <div class="container">
-        <div class="page-hero-content">
-            <h1 class="page-title">Our Sacred Services</h1>
-            <p class="page-subtitle">Spiritual services to guide you on your divine journey</p>
+<section class="lk-wrap lk-about-hero lk-service-hero">
+    <div class="lk-about-intro">
+        <nav class="lk-breadcrumb" aria-label="Breadcrumb"><a href="{{ url_for('home') }}">Home</a><span aria-hidden="true">/</span><span aria-current="page">Puja services</span></nav>
+        <p class="lk-kicker"><span aria-hidden="true">✦</span> The spirit of seva</p>
+        <h1>Every prayer.<br>Every <em>blessing.</em></h1>
+        <p class="lk-about-blessing" lang="or">ପୂଜା ଓ ସେବା</p>
+        <p class="lk-lead">From the first morning aarti to sacred family occasions, discover the rituals and traditions that bring devotion into everyday life.</p>
+        <div class="lk-actions"><a class="lk-button lk-primary" href="#daily-puja">Daily puja <span aria-hidden="true">↓</span></a><a class="lk-button lk-outline" href="tel:+919438752572">Call the temple</a></div>
+    </div>
+    <figure class="lk-hero-figure">
+        <div class="lk-hero-image lk-service-photo"><img {{ image_attrs('mandir-entrance.jpg', preferred=768, sizes='(max-width: 760px) 90vw, 560px') }} alt="The entrance to Leela Kshetra temple"></div>
+        <figcaption><span lang="or">ଜୟ ଜଗନ୍ନାଥ</span><span>Leela Kshetra · Badamandaruni</span></figcaption>
+    </figure>
+</section>
+<section class="lk-wrap lk-service-section" id="daily-puja" aria-labelledby="daily-heading">
+    <div class="lk-section-head"><div><p class="lk-kicker"><span aria-hidden="true">✦</span> Daily rituals</p><h2 class="lk-heading" id="daily-heading">A day in devotion</h2></div><p class="lk-service-note">Regular timings · IST</p></div>
+    <div class="lk-ritual-grid">
+        {% for period, name, timing, detail in [
+            ('Morning', 'Morning Aarti', '6:00 – 7:00 AM', 'Begin the day with prayers and the offering of light.'),
+            ('Morning', 'Abhishek', '8:00 – 9:00 AM', 'Sacred ritual bathing of the deities.'),
+            ('Evening', 'Evening Aarti', '7:00 – 8:00 PM', 'Gather in devotion as the day draws to a close.')
+        ] %}
+        <article class="lk-service-card lk-ritual-card"><span class="lk-service-tag">{{ period }}</span><h3>{{ name }}</h3><p class="lk-ritual-time">{{ timing }}</p><p>{{ detail }}</p></article>
+        {% endfor %}
+    </div>
+    <p class="lk-service-note lk-timing-note">Timings are from the existing temple website. Please confirm with the temple before travelling; festival schedules may differ.</p>
+</section>
+<section class="lk-soft-section lk-service-section" id="ceremonies" aria-labelledby="ceremony-heading">
+    <div class="lk-wrap">
+        <div class="lk-section-head"><div><p class="lk-kicker"><span aria-hidden="true">✦</span> Sacred occasions</p><h2 class="lk-heading" id="ceremony-heading">Rituals for life's moments</h2></div></div>
+        <div class="lk-service-grid">
+            {% for number, title, description, details in [
+                ('01', 'Havan & Yagna', 'Sacred fire rituals for prayer, blessings and spiritual reflection.', ['Ganapati Havan', 'Navagraha Havan', 'Mahamrityunjaya Havan', 'Satyanarayan Puja']),
+                ('02', 'Wedding ceremonies', 'Traditional Hindu wedding rituals and priest guidance for families.', ['Pre-wedding consultations', 'Vedic ceremony guidance', 'Priest and venue enquiries']),
+                ('03', 'Naming ceremonies', 'Namkaran rituals to welcome and bless a newborn.', ['Name selection guidance', 'Sacred rituals and blessings', 'Enquire about certificate availability']),
+                ('04', 'Spiritual education', 'Explore sacred texts, meditation and devotional learning.', ['Bhagavad Gita · Sundays, 10 AM', 'Sanskrit · Saturdays, 4 PM', 'Meditation · Daily, 6:30 AM', 'Youth programmes · Saturdays, 5 PM']),
+                ('05', 'Spiritual guidance', 'Speak with the temple about spiritual support for life and family matters.', ['Individual and family guidance', 'Support during grief and transitions'])
+            ] %}
+            <article class="lk-service-card"><span class="lk-service-number" aria-hidden="true">{{ number }}</span><h3>{{ title }}</h3><p>{{ description }}</p><ul class="lk-service-list">{% for detail in details %}<li>{{ detail }}</li>{% endfor %}</ul><a class="lk-text-link" href="tel:+919438752572">Enquire by phone <span aria-hidden="true">↗</span></a></article>
+            {% endfor %}
+            <article class="lk-service-card lk-service-callout"><span class="lk-service-number" aria-hidden="true">ॐ</span><h3>Plan a sacred occasion</h3><p>Speak with the temple about availability, ceremony requirements and timings before making arrangements.</p><a class="lk-button lk-primary" href="tel:+919438752572">Call the temple <span aria-hidden="true">↗</span></a><a class="lk-text-link" href="{{ url_for('visit') }}">Plan your visit <span aria-hidden="true">→</span></a></article>
         </div>
     </div>
 </section>
-
-<!-- Services Content -->
-<section class="services-section">
-    <div class="container">
-        <div class="services-intro">
-            <h2 class="section-title">Spiritual Services We Offer</h2>
-            <p class="services-description">
-                Our temple provides a comprehensive range of spiritual services designed to 
-                support your spiritual growth and connect you with the divine. Each service 
-                is conducted with devotion and traditional authenticity.
-            </p>
-        </div>
-
-        <div class="services-grid">
-            <div class="service-card">
-                <div class="service-icon">
-                    <i class="fas fa-hands-praying"></i>
-                </div>
-                <h3 class="service-title">Daily Puja Services</h3>
-                <div class="service-content">
-                    <p class="service-description">
-                        Experience the divine through our daily puja rituals including morning 
-                        and evening aarti, abhishek, and special prayers.
-                    </p>
-                    <div class="service-timings">
-                        <h4>Timings:</h4>
-                        <ul>
-                            <li><strong>Morning Aarti:</strong> 6:00 AM - 7:00 AM</li>
-                            <li><strong>Abhishek:</strong> 8:00 AM - 9:00 AM</li>
-                            <li><strong>Evening Aarti:</strong> 7:00 PM - 8:00 PM</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <div class="service-card">
-                <div class="service-icon">
-                    <i class="fas fa-fire"></i>
-                </div>
-                <h3 class="service-title">Havan & Yagna</h3>
-                <div class="service-content">
-                    <p class="service-description">
-                        Sacred fire ceremonies for purification, blessings, and spiritual 
-                        upliftment. Special havans for festivals and personal occasions.
-                    </p>
-                    <div class="service-timings">
-                        <h4>Available Services:</h4>
-                        <ul>
-                            <li>Ganapati Havan</li>
-                            <li>Navagraha Havan</li>
-                            <li>Mahamrityunjaya Havan</li>
-                            <li>Satyanarayan Puja</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <div class="service-card">
-                <div class="service-icon">
-                    <i class="fas fa-ring"></i>
-                </div>
-                <h3 class="service-title">Wedding Ceremonies</h3>
-                <div class="service-content">
-                    <p class="service-description">
-                        Sacred Hindu wedding ceremonies conducted according to traditional 
-                        Vedic rituals in our beautiful temple setting.
-                    </p>
-                    <div class="service-timings">
-                        <h4>Services Include:</h4>
-                        <ul>
-                            <li>Pre-wedding consultations</li>
-                            <li>Vedic ceremony guidance</li>
-                            <li>Priest services</li>
-                            <li>Temple venue booking</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <div class="service-card">
-                <div class="service-icon">
-                    <i class="fas fa-baby"></i>
-                </div>
-                <h3 class="service-title">Naming Ceremonies</h3>
-                <div class="service-content">
-                    <p class="service-description">
-                        Traditional Namkaran ceremonies to bless newborns with auspicious 
-                        names according to Vedic traditions and astrological guidance.
-                    </p>
-                    <div class="service-timings">
-                        <h4>Ceremony Includes:</h4>
-                        <ul>
-                            <li>Astrological name selection</li>
-                            <li>Sacred rituals</li>
-                            <li>Blessing ceremonies</li>
-                            <li>Certificate provision</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <div class="service-card">
-                <div class="service-icon">
-                    <i class="fas fa-book-open"></i>
-                </div>
-                <h3 class="service-title">Spiritual Education</h3>
-                <div class="service-content">
-                    <p class="service-description">
-                        Learn from sacred texts including Bhagavad Gita, Ramayana, and other 
-                        spiritual literature with experienced teachers.
-                    </p>
-                    <div class="service-timings">
-                        <h4>Classes Available:</h4>
-                        <ul>
-                            <li><strong>Bhagavad Gita:</strong> Sundays 10:00 AM</li>
-                            <li><strong>Sanskrit Classes:</strong> Saturdays 4:00 PM</li>
-                            <li><strong>Meditation:</strong> Daily 6:30 AM</li>
-                            <li><strong>Youth Programs:</strong> Saturdays 5:00 PM</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <div class="service-card">
-                <div class="service-icon">
-                    <i class="fas fa-heart"></i>
-                </div>
-                <h3 class="service-title">Spiritual Counseling</h3>
-                <div class="service-content">
-                    <p class="service-description">
-                        Spiritual guidance and counseling services to help navigate life's 
-                        challenges with wisdom, faith, and divine support.
-                    </p>
-                    <div class="service-timings">
-                        <h4>Available Sessions:</h4>
-                        <ul>
-                            <li>Individual counseling</li>
-                            <li>Family guidance</li>
-                            <li>Grief support</li>
-                            <li>Life transition guidance</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
+<section class="lk-wrap lk-service-section" aria-labelledby="community-heading">
+    <div class="lk-section-head"><div><p class="lk-kicker"><span aria-hidden="true">✦</span> Together in faith</p><h2 class="lk-heading" id="community-heading">Seva & community</h2></div></div>
+    <div class="lk-service-community">
+        {% for title, desc, endpoint, label in [
+            ('Festival celebrations', 'Gather for sacred observances and traditional celebrations.', 'events_page', 'Explore festivals'),
+            ('Kirtan & Bhajan', 'Share devotion through traditional songs and prayers.', 'visit', 'Temple contacts'),
+            ('Prasadam', 'Sacred offerings shared with devotees as an expression of grace.', 'visit', 'Temple contacts'),
+            ('Community service', 'Take part in the spirit of service and support for others.', 'visit', 'Temple contacts')
+        ] %}
+        <article class="lk-service-card"><h3>{{ title }}</h3><p>{{ desc }}</p><a class="lk-text-link" href="{{ url_for(endpoint) }}{% if endpoint == 'visit' %}#temple-contact{% endif %}">{{ label }} <span aria-hidden="true">→</span></a></article>
+        {% endfor %}
     </div>
 </section>
-
-<!-- Special Services -->
-<section class="special-services">
-    <div class="container">
-        <h2 class="section-title">Special Occasions & Festivals</h2>
-        <div class="special-grid">
-            <div class="special-item">
-                <div class="special-icon">
-                    <i class="fas fa-calendar-star"></i>
-                </div>
-                <h3>Festival Celebrations</h3>
-                <p>
-                    Grand celebrations of major Hindu festivals including Diwali, Holi, 
-                    Janmashtami, and Navratri with traditional rituals and community participation.
-                </p>
-            </div>
-
-            <div class="special-item">
-                <div class="special-icon">
-                    <i class="fas fa-music"></i>
-                </div>
-                <h3>Kirtan & Bhajan</h3>
-                <p>
-                    Devotional singing sessions featuring traditional bhajans and kirtans 
-                    that uplift the spirit and create divine atmosphere.
-                </p>
-            </div>
-
-            <div class="special-item">
-                <div class="special-icon">
-                    <i class="fas fa-utensils"></i>
-                </div>
-                <h3>Prasadam Service</h3>
-                <p>
-                    Sacred food offerings blessed by the deities and distributed to devotees 
-                    as divine grace and community sharing.
-                </p>
-            </div>
-
-            <div class="special-item">
-                <div class="special-icon">
-                    <i class="fas fa-hands-helping"></i>
-                </div>
-                <h3>Community Service</h3>
-                <p>
-                    Regular community service activities including food drives, educational 
-                    programs, and support for those in need.
-                </p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Contact for Services -->
-<section class="services-contact">
-    <div class="container">
-        <div class="contact-card">
-            <h2>Book Our Services</h2>
-            <p>
-                To book any of our services or for more information, please contact us. 
-                Our priests and staff are here to help you with all your spiritual needs.
-            </p>
-            <div class="contact-buttons">
-                <a href="{{ url_for('contact') }}" class="btn btn-primary">
-                    <i class="fas fa-phone"></i> Contact Us
-                </a>
-                <a href="{{ url_for('visit') }}" class="btn btn-primary">
-                    <i class="fas fa-map-marker-alt"></i> Visit Temple
-                </a>
-            </div>
-        </div>
-    </div>
-</section>
-{% endblock %}
-
-{% block extra_css %}
-<style>
-.page-hero {
-    height: 60vh;
-   background: linear-gradient(rgba(44, 24, 16, 0.4), rgba(139, 69, 19, 0.6)), url("/static/images/hero.jpg") center /
-    cover no-repeat;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    position: relative;
-    margin-top: 80px;
-}
-
-.page-hero-content {
-    color: var(--text-light);
-    max-width: 600px;
-}
-
-.page-title {
-    font-size: 3rem;
-    margin-bottom: 1rem;
-    text-shadow: 2px 2px 4px rgba(236, 229, 229, 0.7);
-}
-
-.page-subtitle {
-    font-size: 1.2rem;
-    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
-}
-
-.services-section {
-    padding: 5rem 0;
-    background: var(--light-cream);
-}
-
-.services-intro {
-    text-align: center;
-    margin-bottom: 4rem;
-}
-
-.services-description {
-    font-size: 1.1rem;
-    line-height: 1.6;
-    max-width: 800px;
-    margin: 0 auto;
-    color: var(--text-dark);
-}
-
-.services-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-    gap: 2rem;
-}
-
-.service-card {
-    background: var(--text-light);
-    border-radius: var(--border-radius);
-    padding: 2rem;
-    box-shadow: 0 10px 30px var(--shadow-light);
-    transition: var(--transition);
-    border-top: 4px solid var(--primary-gold);
-}
-
-.service-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 20px 40px var(--shadow-medium);
-}
-
-.service-icon {
-    font-size: 3rem;
-    color: var(--primary-gold);
-    text-align: center;
-    margin-bottom: 1.5rem;
-}
-
-.service-title {
-    color: var(--temple-brown);
-    text-align: center;
-    margin-bottom: 1rem;
-    font-size: 1.3rem;
-}
-
-.service-description {
-    color: var(--text-dark);
-    line-height: 1.6;
-    margin-bottom: 1.5rem;
-}
-
-.service-timings h4 {
-    color: var(--temple-brown);
-    margin-bottom: 0.5rem;
-    font-size: 1rem;
-}
-
-.service-timings ul {
-    list-style: none;
-    padding: 0;
-}
-
-.service-timings li {
-    padding: 0.25rem 0;
-    color: var(--text-dark);
-    border-bottom: 1px solid #eee;
-}
-
-.service-timings li:last-child {
-    border-bottom: none;
-}
-
-.special-services {
-    padding: 5rem 0;
-    background: var(--cream);
-}
-
-.special-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 2rem;
-}
-
-.special-item {
-    background: var(--text-light);
-    padding: 2rem;
-    border-radius: var(--border-radius);
-    text-align: center;
-    box-shadow: 0 5px 15px var(--shadow-light);
-    transition: var(--transition);
-}
-
-.special-item:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 10px 25px var(--shadow-medium);
-}
-
-.special-icon {
-    font-size: 2.5rem;
-    color: var(--primary-gold);
-    margin-bottom: 1rem;
-}
-
-.special-item h3 {
-    color: var(--temple-brown);
-    margin-bottom: 1rem;
-}
-
-.special-item p {
-    color: var(--text-dark);
-    line-height: 1.6;
-}
-
-.services-contact {
-    padding: 5rem 0;
-    background: var(--light-cream);
-}
-
-.contact-card {
-    background: var(--text-light);
-    padding: 3rem;
-    border-radius: var(--border-radius);
-    text-align: center;
-    box-shadow: 0 10px 30px var(--shadow-light);
-    max-width: 600px;
-    margin: 0 auto;
-}
-
-.contact-card h2 {
-    color: var(--temple-brown);
-    margin-bottom: 1rem;
-}
-
-.contact-card p {
-    color: var(--text-dark);
-    line-height: 1.6;
-    margin-bottom: 2rem;
-}
-
-.contact-buttons {
-    display: flex;
-    gap: 1rem;
-    justify-content: center;
-    flex-wrap: wrap;
-}
-
-@media (max-width: 768px) {
-    .services-grid {
-        grid-template-columns: 1fr;
-    }
-    
-    .contact-buttons {
-        flex-direction: column;
-        align-items: center;
-    }
-    
-    .contact-buttons .btn {
-        width: 100%;
-        max-width: 250px;
-    }
-}
-</style>
+<section class="lk-community"><div class="lk-wrap lk-community-inner"><div><p class="lk-kicker"><span aria-hidden="true">✦</span> We welcome you</p><h2 class="lk-heading">Make time for devotion.</h2><p>Confirm service availability and arrangements directly with the temple.</p></div><div class="lk-actions"><a class="lk-button lk-primary" href="{{ url_for('visit') }}">Plan your visit</a><a class="lk-button lk-outline" href="{{ url_for('visit') }}#temple-contact">Contact details</a></div></div></section>
 {% endblock %}
