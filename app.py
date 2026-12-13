@@ -8,6 +8,9 @@ import os
 
 app = Flask(__name__)
 
+from seo import register_seo
+register_seo(app)
+
 
 # ==================================================
 # RESPONSIVE IMAGE SYSTEM
